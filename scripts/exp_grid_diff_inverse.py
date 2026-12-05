@@ -37,11 +37,47 @@ from backend.schemas.scene import (
 )
 from backend.services.atlas_packer import AtlasPackResult, pack_atlases
 from backend.services.cutout import CutoutSticker
+from backend.services.cv_utils import decode_image_with_exif as _decode_image_with_exif
 from backend.services.deepseek_diorama_assist import (
     DeepSeekDioramaAssistResult,
     cells_to_bbox,
     is_deepseek_assist_enabled,
     run_deepseek_diorama_assist_sync,
+)
+from backend.services.diorama.compositing import (
+    _apply_reference_guided_harmonization,
+    _compare_overlap_order_roi,
+    _composite_into_buffers,
+    _composite_rgba_onto_bgr,
+    _eval_composite_pose,
+    _infer_material_and_anim,
+    _occlusion_trimmed_patch_search,
+    _refine_pose_on_canvas,
+    _save_diagnostics,
+)
+from backend.services.diorama.inverse_diff import (
+    _check_export_mask_gate,
+    _compute_fg_diff_mask,
+    _compute_lab_fg_hist,
+    _compute_lab_ssim_metrics,
+    _compute_normalized_edge_map,
+    _compute_residual_mask,
+    _encode_dinov2_lab_batch,
+    _estimate_global_scale,
+    _filter_mfas_broken_overlap_edges,
+    _grid_diff_edge_align_and_blobs,
+    _letterbox_masked_crop,
+    _score_inverse_blob_similarity,
+)
+from backend.services.diorama.models import (
+    _aliked_lightglue_match,
+    _compute_neural_depth_map,
+    _match_keypoints_to_poses_with_inliers,
+)
+from backend.services.diorama.sheet_cutout import (
+    _extract_stickers_neural_with_probs,
+    _isolate_and_align_blank_card,
+    _repair_blank_card_glare_and_exterior_mask,
 )
 from backend.services.harmonize import decontaminate_cutout_edges, harmonize_scene_lighting
 from backend.services.layer_validator import (
@@ -51,38 +87,20 @@ from backend.services.layer_validator import (
     apply_anti_hallucination_guard,
     solve_layers_fallback,
 )
-from backend.services.neural_diorama import (
-    FIVE_LAYER_DEFS,
-    _aliked_lightglue_match,
-    _apply_reference_guided_harmonization,
-    _check_export_mask_gate,
-    _compare_overlap_order_roi,
-    _composite_into_buffers,
-    _composite_rgba_onto_bgr,
-    _compute_fg_diff_mask,
-    _compute_lab_ssim_metrics,
-    _compute_neural_depth_map,
-    _compute_normalized_edge_map,
-    _compute_residual_mask,
-    _estimate_global_scale,
-    _eval_composite_pose,
-    _extract_stickers_neural_with_probs,
-    _filter_mfas_broken_overlap_edges,
-    _infer_material_and_anim,
-    _isolate_and_align_blank_card,
-    _match_keypoints_to_poses_with_inliers,
-    _occlusion_trimmed_patch_search,
-    _refine_pose_on_canvas,
-    _repair_blank_card_glare_and_exterior_mask,
-    _save_diagnostics,
-)
-from backend.services.qc import _decode_image_with_exif
 from backend.services.register import (
     RegisteredCrop,
     _build_similarity_matrix,
     _extract_similarity_params,
 )
 from backend.workers.model_registry import CVEngineMode, LicenseMode, ModelRegistry
+
+FIVE_LAYER_DEFS: List[Tuple[int, str, str]] = [
+    (0, "空白底卡壳体", "#94A3B8"),
+    (1, "墙面地板背景层", DEFAULT_HIGHLIGHT_PALETTE[0]),
+    (2, "靠墙大型家具层", DEFAULT_HIGHLIGHT_PALETTE[1]),
+    (3, "中景陈设桌椅层", DEFAULT_HIGHLIGHT_PALETTE[2]),
+    (4, "前景植物摆件层", DEFAULT_HIGHLIGHT_PALETTE[3]),
+]
 
 
 EXPERIMENT_KITS: List[Dict[str, Any]] = [
@@ -113,413 +131,6 @@ def _pick_existing(base_dir: Path, candidates: List[str]) -> Optional[Path]:
     return None
 
 
-def _compute_lab_fg_hist(bgr: np.ndarray, mask: np.ndarray) -> np.ndarray:
-    """Compute L2-normalized Lab marginal + 2D chroma histogram over foreground mask."""
-    if not mask.any():
-        return np.zeros(84, dtype=np.float32)
-    lab = cv2.cvtColor(bgr, cv2.COLOR_BGR2LAB)
-    pix = lab[mask]  # (K, 3) uint8
-    L = pix[:, 0].astype(np.int32)
-    a = np.clip(pix[:, 1].astype(np.int32), 64, 191) - 64
-    b = np.clip(pix[:, 2].astype(np.int32), 64, 191) - 64
-
-    h_L = np.bincount(L >> 4, minlength=16).astype(np.float32)
-    h_a = np.bincount(a >> 3, minlength=16).astype(np.float32)
-    h_b = np.bincount(b >> 3, minlength=16).astype(np.float32)
-    # Use 6x6 over [64..191] -> width 128
-    a6 = np.minimum(5, (a * 6) // 128)
-    b6 = np.minimum(5, (b * 6) // 128)
-    h_ab = np.bincount(a6 * 6 + b6, minlength=36).astype(np.float32)
-
-    feat = np.concatenate([h_L, h_a, h_b, h_ab], axis=0)
-    norm = float(np.linalg.norm(feat))
-    if norm > 1e-6:
-        feat /= norm
-    return feat
-
-
-def _letterbox_masked_crop(
-    bgr: np.ndarray,
-    mask: np.ndarray,
-    *,
-    out_size: int = 224,
-    patch_size: int = 14,
-) -> Tuple[np.ndarray, np.ndarray]:
-    """Letterbox foreground crop onto studio cardstock (245, 240, 232) and return (rgb, patch_mask)."""
-    h, w = bgr.shape[:2]
-    pad_col = np.array([245, 240, 232], dtype=np.uint8)
-    fg = mask.astype(bool)
-    masked = np.where(fg[:, :, None], bgr, pad_col)
-
-    scale = min((out_size - 8) / float(max(1, w)), (out_size - 8) / float(max(1, h)))
-    nw = max(4, min(out_size, int(round(w * scale))))
-    nh = max(4, min(out_size, int(round(h * scale))))
-    interp = cv2.INTER_AREA if scale < 1.0 else cv2.INTER_LINEAR
-    rs_bgr = cv2.resize(masked, (nw, nh), interpolation=interp)
-    rs_msk = cv2.resize(fg.astype(np.float32), (nw, nh), interpolation=cv2.INTER_AREA)
-
-    canvas_bgr = np.full((out_size, out_size, 3), pad_col, dtype=np.uint8)
-    canvas_msk = np.zeros((out_size, out_size), dtype=np.float32)
-    ox = (out_size - nw) // 2
-    oy = (out_size - nh) // 2
-    canvas_bgr[oy : oy + nh, ox : ox + nw] = rs_bgr
-    canvas_msk[oy : oy + nh, ox : ox + nw] = rs_msk
-
-    grid_n = out_size // patch_size
-    patch_w = cv2.resize(canvas_msk, (grid_n, grid_n), interpolation=cv2.INTER_AREA)
-    if float(patch_w.sum()) < 0.25:
-        patch_w = np.ones((grid_n, grid_n), dtype=np.float32)
-    rgb = cv2.cvtColor(canvas_bgr, cv2.COLOR_BGR2RGB)
-    return rgb, patch_w.reshape(-1)
-
-
-def _encode_dinov2_lab_batch(
-    dinov2: Any,
-    device: Any,
-    crops_and_masks: Sequence[Tuple[np.ndarray, np.ndarray]],
-    *,
-    batch_size: int = 64,
-    dino_weight: float = 0.78,
-) -> np.ndarray:
-    """Batch-encode N crops into L2-normalized (N, 768 + 84) DINOv2-masked + Lab hist descriptors."""
-    import torch
-    import torch.nn.functional as F
-    from torchvision.transforms.functional import normalize
-
-    if not crops_and_masks:
-        return np.zeros((0, 768 + 84), dtype=np.float32)
-
-    rgbs: List[np.ndarray] = []
-    patch_ws: List[np.ndarray] = []
-    lab_hists: List[np.ndarray] = []
-    for bgr, msk in crops_and_masks:
-        rgb, pw = _letterbox_masked_crop(bgr, msk, out_size=224, patch_size=14)
-        rgbs.append(rgb)
-        patch_ws.append(pw)
-        lab_hists.append(_compute_lab_fg_hist(bgr, msk))
-
-    rgb_arr = np.stack(rgbs, axis=0)  # (N, 224, 224, 3)
-    pw_arr = np.stack(patch_ws, axis=0)  # (N, 256)
-    lab_arr = np.stack(lab_hists, axis=0)  # (N, 84)
-
-    embs: List[np.ndarray] = []
-    mean_t = [0.485, 0.456, 0.406]
-    std_t = [0.229, 0.224, 0.225]
-    with torch.inference_mode():
-        for start in range(0, len(rgbs), batch_size):
-            end = min(len(rgbs), start + batch_size)
-            ten = (
-                torch.from_numpy(rgb_arr[start:end])
-                .permute(0, 3, 1, 2)
-                .to(device=device, dtype=torch.float32)
-                / 255.0
-            )
-            ten = normalize(ten, mean_t, std_t).half()
-            pw_t = torch.from_numpy(pw_arr[start:end]).to(device=device, dtype=torch.float32)
-            out = dinov2(pixel_values=ten)
-            tok = out.last_hidden_state[:, 1:, :].float()  # (B, 256, 768)
-            pooled = (tok * pw_t.unsqueeze(-1)).sum(dim=1) / pw_t.sum(dim=1, keepdim=True).clamp(min=1e-4)
-            pooled = F.normalize(pooled, dim=-1)
-            embs.append(pooled.detach().cpu().numpy().astype(np.float32))
-
-    dino_mat = np.concatenate(embs, axis=0)
-    w_d = math.sqrt(max(0.0, dino_weight))
-    w_l = math.sqrt(max(0.0, 1.0 - dino_weight))
-    comb = np.concatenate([dino_mat * w_d, lab_arr * w_l], axis=1).astype(np.float32)
-    norms = np.linalg.norm(comb, axis=1, keepdims=True)
-    comb = comb / np.maximum(norms, 1e-6)
-    return comb
-
-
-def _grid_diff_edge_align_and_blobs(
-    ref_crop_harm: np.ndarray,
-    canvas_bgr: np.ndarray,
-    scene_sil_mask: np.ndarray,
-    exterior_unchanged_mask: np.ndarray,
-    *,
-    base_glare_mask: Optional[np.ndarray] = None,
-    grid_rows: int = 5,
-    grid_cols: int = 4,
-    overlap_frac: float = 0.20,
-    de_thresh: float = 10.0,
-    min_blob_area: int = 64,
-    split_cluster_side: int = 120,
-    enable_hi_sub: bool = True,
-    max_blobs: int = 120,
-) -> Tuple[np.ndarray, List[Dict[str, Any]], List[Tuple[float, float]]]:
-    """Run 5x4 overlapping grid phaseCorrelate on high-pass Sobel edge maps and extract diff islands + 2x2 subcrops."""
-    rh, rw = ref_crop_harm.shape[:2]
-    ys_s, xs_s = np.where(scene_sil_mask)
-    if len(xs_s) < 64:
-        return np.zeros((rh, rw), dtype=bool), [], []
-
-    sx0, sy0 = int(xs_s.min()), int(ys_s.min())
-    sx1, sy1 = int(xs_s.max()) + 1, int(ys_s.max()) + 1
-    w_s, h_s = sx1 - sx0, sy1 - sy0
-
-    cell_w = max(32, int(math.ceil(w_s / max(1.0, 1.0 + (grid_cols - 1) * (1.0 - overlap_frac)))))
-    cell_h = max(32, int(math.ceil(h_s / max(1.0, 1.0 + (grid_rows - 1) * (1.0 - overlap_frac)))))
-    cell_w = min(cell_w, rw)
-    cell_h = min(cell_h, rh)
-    stride_x = max(1, int(round(cell_w * (1.0 - overlap_frac))))
-    stride_y = max(1, int(round(cell_h * (1.0 - overlap_frac))))
-
-    ref_gray = cv2.cvtColor(ref_crop_harm, cv2.COLOR_BGR2GRAY).astype(np.float32)
-    can_gray = cv2.cvtColor(canvas_bgr, cv2.COLOR_BGR2GRAY).astype(np.float32)
-    ref_edge = cv2.magnitude(
-        cv2.Sobel(ref_gray, cv2.CV_32F, 1, 0, ksize=3),
-        cv2.Sobel(ref_gray, cv2.CV_32F, 0, 1, ksize=3),
-    )
-    can_edge = cv2.magnitude(
-        cv2.Sobel(can_gray, cv2.CV_32F, 1, 0, ksize=3),
-        cv2.Sobel(can_gray, cv2.CV_32F, 0, 1, ksize=3),
-    )
-    ref_lab = cv2.cvtColor(ref_crop_harm, cv2.COLOR_BGR2LAB).astype(np.float32)
-    can_lab = cv2.cvtColor(canvas_bgr, cv2.COLOR_BGR2LAB).astype(np.float32)
-
-    min_de_global = np.full((rh, rw), 999.0, dtype=np.float32)
-    covered_global = np.zeros((rh, rw), dtype=bool)
-    hann_cache: Dict[Tuple[int, int], np.ndarray] = {}
-    cell_shifts: List[Tuple[float, float]] = []
-
-    for r_i in range(grid_rows):
-        cy0 = min(max(0, sy1 - cell_h), sy0 + r_i * stride_y)
-        cy1 = min(rh, cy0 + cell_h)
-        for c_i in range(grid_cols):
-            cx0 = min(max(0, sx1 - cell_w), sx0 + c_i * stride_x)
-            cx1 = min(rw, cx0 + cell_w)
-            cw, ch = cx1 - cx0, cy1 - cy0
-            if cw < 16 or ch < 16:
-                continue
-            sil_c = scene_sil_mask[cy0:cy1, cx0:cx1]
-            if int(sil_c.sum()) < 32:
-                continue
-
-            if (cw, ch) not in hann_cache:
-                hann_cache[(cw, ch)] = cv2.createHanningWindow((cw, ch), cv2.CV_32F)
-            hann = hann_cache[(cw, ch)]
-
-            re_c = ref_edge[cy0:cy1, cx0:cx1] * sil_c.astype(np.float32)
-            ce_c = can_edge[cy0:cy1, cx0:cx1] * sil_c.astype(np.float32)
-            re_c = re_c - float(re_c.mean())
-            ce_c = ce_c - float(ce_c.mean())
-
-            dx, dy = 0.0, 0.0
-            try:
-                (raw_dx, raw_dy), resp = cv2.phaseCorrelate(ce_c, re_c, hann)
-                if math.isfinite(raw_dx) and math.isfinite(raw_dy) and resp >= 0.03:
-                    if abs(raw_dx) <= 8.0 and abs(raw_dy) <= 8.0:
-                        dx = float(np.clip(raw_dx, -4.0, 4.0))
-                        dy = float(np.clip(raw_dy, -4.0, 4.0))
-            except cv2.error:
-                dx, dy = 0.0, 0.0
-            cell_shifts.append((dx, dy))
-
-            # Warp padded canvas_lab cell by (dx, dy) so borders don't smear
-            pad_b = 5
-            px0, py0 = max(0, cx0 - pad_b), max(0, cy0 - pad_b)
-            px1, py1 = min(rw, cx1 + pad_b), min(rh, cy1 + pad_b)
-            M_shift = np.float32([[1.0, 0.0, dx - (cx0 - px0)], [0.0, 1.0, dy - (cy0 - py0)]])
-            can_aligned_lab = cv2.warpAffine(
-                can_lab[py0:py1, px0:px1],
-                M_shift,
-                (cw, ch),
-                flags=cv2.INTER_LINEAR,
-                borderMode=cv2.BORDER_REPLICATE,
-            )
-
-            rl_c = ref_lab[cy0:cy1, cx0:cx1]
-            dL = (rl_c[:, :, 0] - can_aligned_lab[:, :, 0]) / 2.55
-            da = rl_c[:, :, 1] - can_aligned_lab[:, :, 1]
-            db = rl_c[:, :, 2] - can_aligned_lab[:, :, 2]
-            de_c = np.sqrt(dL * dL + da * da + db * db).astype(np.float32)
-
-            min_de_global[cy0:cy1, cx0:cx1] = np.minimum(min_de_global[cy0:cy1, cx0:cx1], de_c)
-            covered_global[cy0:cy1, cx0:cx1] = True
-
-    raw_diff = covered_global & scene_sil_mask & (~exterior_unchanged_mask) & (min_de_global > de_thresh)
-    if base_glare_mask is not None:
-        raw_diff &= ~base_glare_mask
-
-    k_open = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3))
-    k_close = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5))
-    diff_u8 = cv2.morphologyEx(raw_diff.astype(np.uint8) * 255, cv2.MORPH_OPEN, k_open)
-    diff_u8 = cv2.morphologyEx(diff_u8, cv2.MORPH_CLOSE, k_close)
-
-    n_lbl, labels, stats, _ = cv2.connectedComponentsWithStats((diff_u8 > 127).astype(np.uint8), connectivity=8)
-    clean_diff_mask = np.zeros((rh, rw), dtype=bool)
-    blobs: List[Dict[str, Any]] = []
-    seen_boxes: set[Tuple[int, int, int, int]] = set()
-
-    def _add_blob(
-        bx0: int, by0: int, bx1: int, by1: int, mask_sub: np.ndarray, *, is_subcrop: bool, tier: int
-    ) -> None:
-        bw_i, bh_i = bx1 - bx0, by1 - by0
-        if bw_i < 10 or bh_i < 10 or int(mask_sub.sum()) < min_blob_area:
-            return
-        q_key = (bx0 // 4, by0 // 4, bx1 // 4, by1 // 4)
-        if q_key in seen_boxes:
-            return
-        seen_boxes.add(q_key)
-        blobs.append(
-            {
-                "bbox": (bx0, by0, bx1, by1),
-                "area": int(mask_sub.sum()),
-                "mask": mask_sub,
-                "is_cluster": max(bw_i, bh_i) >= split_cluster_side,
-                "is_subcrop": is_subcrop,
-                "_tier": tier,
-            }
-        )
-
-    def _emit_subcrops_recursive(
-        rx0: int, ry0: int, rx1: int, ry1: int, mask_sub: np.ndarray, depth: int = 0
-    ) -> None:
-        rw_s, rh_s = rx1 - rx0, ry1 - ry0
-        if max(rw_s, rh_s) < split_cluster_side or depth >= 2:
-            return
-        sub_w = max(56, int(round(rw_s * 0.56)))
-        sub_h = max(56, int(round(rh_s * 0.56)))
-        xs_sub = [0, max(0, rw_s - sub_w)]
-        ys_sub = [0, max(0, rh_s - sub_h)]
-        for sy_off in ys_sub:
-            for sx_off in xs_sub:
-                sx_e = min(rw_s, sx_off + sub_w)
-                sy_e = min(rh_s, sy_off + sub_h)
-                sm = mask_sub[sy_off:sy_e, sx_off:sx_e]
-                ys_m, xs_m = np.where(sm)
-                if len(xs_m) < min_blob_area:
-                    continue
-                tx0 = rx0 + sx_off + int(xs_m.min())
-                ty0 = ry0 + sy_off + int(ys_m.min())
-                tx1 = rx0 + sx_off + int(xs_m.max()) + 1
-                ty1 = ry0 + sy_off + int(ys_m.max()) + 1
-                tight_m = mask_sub[ty0 - ry0 : ty1 - ry0, tx0 - rx0 : tx1 - rx0]
-                _add_blob(tx0, ty0, tx1, ty1, tight_m, is_subcrop=True, tier=1 + depth)
-                if max(tx1 - tx0, ty1 - ty0) >= 200:
-                    _emit_subcrops_recursive(tx0, ty0, tx1, ty1, tight_m, depth + 1)
-
-    for lbl in range(1, n_lbl):
-        area = int(stats[lbl, cv2.CC_STAT_AREA])
-        if area < min_blob_area:
-            continue
-        bx0 = int(stats[lbl, cv2.CC_STAT_LEFT])
-        by0 = int(stats[lbl, cv2.CC_STAT_TOP])
-        bw = int(stats[lbl, cv2.CC_STAT_WIDTH])
-        bh = int(stats[lbl, cv2.CC_STAT_HEIGHT])
-        if bw < 8 or bh < 8:
-            continue
-        bx1, by1 = bx0 + bw, by0 + bh
-        comp_sub = labels[by0:by1, bx0:bx1] == lbl
-        clean_diff_mask[by0:by1, bx0:bx1] |= comp_sub
-        # Tier 0: primary connected diff islands (never evicted by sub-fragments!)
-        _add_blob(bx0, by0, bx1, by1, comp_sub, is_subcrop=False, tier=0)
-
-        # For large merged clusters (max(bw, bh) >= 120 px):
-        # 1) Emit recursive 2x2 overlapping sub-crops (Tier 1..2)
-        # 2) On dense rooms (enable_hi_sub), also split high-contrast cores (dE > de_thresh + 7.5)
-        if max(bw, bh) >= split_cluster_side:
-            _emit_subcrops_recursive(bx0, by0, bx1, by1, comp_sub, depth=0)
-            if enable_hi_sub:
-                hi_sub = comp_sub & (min_de_global[by0:by1, bx0:bx1] > (de_thresh + 7.5))
-                hi_u8 = cv2.morphologyEx(hi_sub.astype(np.uint8) * 255, cv2.MORPH_OPEN, k_open)
-                nhi, hi_lbls, hi_st, _ = cv2.connectedComponentsWithStats((hi_u8 > 127).astype(np.uint8), connectivity=8)
-                for h_lbl in range(1, nhi):
-                    h_area = int(hi_st[h_lbl, cv2.CC_STAT_AREA])
-                    if h_area < max(min_blob_area, 120):
-                        continue
-                    hx0 = int(hi_st[h_lbl, cv2.CC_STAT_LEFT])
-                    hy0 = int(hi_st[h_lbl, cv2.CC_STAT_TOP])
-                    hw = int(hi_st[h_lbl, cv2.CC_STAT_WIDTH])
-                    hh = int(hi_st[h_lbl, cv2.CC_STAT_HEIGHT])
-                    hm = hi_lbls[hy0 : hy0 + hh, hx0 : hx0 + hw] == h_lbl
-                    _add_blob(bx0 + hx0, by0 + hy0, bx0 + hx0 + hw, by0 + hy0 + hh, hm, is_subcrop=False, tier=2)
-
-    # Keep all Tier 0 raw islands + Tier 1 2x2 sub-crops first, then Tier 2 deeper splits / hi-sub cores
-    blobs.sort(key=lambda d: (int(d["_tier"]), -d["area"]))
-    if len(blobs) > max_blobs:
-        blobs = blobs[:max_blobs]
-    return clean_diff_mask, blobs, cell_shifts
-
-
-def _score_inverse_blob_similarity(
-    Q_blobs: np.ndarray,
-    K_cuts: np.ndarray,
-    blobs: Sequence[Dict[str, Any]],
-    cutouts: Sequence[CutoutSticker],
-    placed_ids: set[int],
-    *,
-    is_grid_sheet: bool,
-    bounds_by_sheet: Dict[int, Tuple[float, float, float]],
-    top_k: int = 5,
-) -> List[List[Tuple[int, float, float]]]:
-    """Run Q @ K.T matrix multiply and return Top-K scale-compatible unplaced cutouts per blob.
-
-    Returns list per blob of `(idx_c, comb_sim, sc_fit)`.
-    """
-    if len(blobs) == 0 or len(cutouts) == 0:
-        return [[] for _ in blobs]
-
-    # Single GPU-speed BLAS matmul (< 1 ms)
-    sim_mat = Q_blobs @ K_cuts.T  # (M, N)
-
-    unplaced_mask = np.array([c.id not in placed_ids for c in cutouts], dtype=bool)
-    cut_ws = np.array([float(c.rgba.shape[1]) for c in cutouts], dtype=np.float32)
-    cut_hs = np.array([float(c.rgba.shape[0]) for c in cutouts], dtype=np.float32)
-    cut_ars = np.log(np.maximum(0.1, cut_ws / np.maximum(1.0, cut_hs)))
-
-    if not is_grid_sheet:
-        sc_los = np.array([max(0.30, 0.78 * bounds_by_sheet[c.sheet_index][1]) for c in cutouts], dtype=np.float32)
-        sc_his = np.array([min(1.80, 1.25 * bounds_by_sheet[c.sheet_index][2]) for c in cutouts], dtype=np.float32)
-    else:
-        sc_los = np.full(len(cutouts), 0.40, dtype=np.float32)
-        sc_his = np.full(len(cutouts), 1.80, dtype=np.float32)
-
-    results: List[List[Tuple[int, float, float]]] = []
-    for m_i, b in enumerate(blobs):
-        bx0, by0, bx1, by1 = b["bbox"]
-        bw = float(max(1, bx1 - bx0))
-        bh = float(max(1, by1 - by0))
-        is_cluster = bool(b["is_cluster"])
-        is_subcrop = bool(b["is_subcrop"])
-
-        sc_fit_arr = np.sqrt((bw * bh) / np.maximum(1.0, cut_ws * cut_hs))
-        # Scale compatibility gate:
-        # Cutout cannot be much larger than blob at its minimum scale
-        fits_inside = (cut_ws * sc_los <= bw * 1.95 + 24.0) & (cut_hs * sc_los <= bh * 1.95 + 24.0)
-        if not is_cluster and not is_subcrop:
-            # Isolated single-object blob shouldn't match a tiny speck 3x smaller than the blob
-            not_tiny = (np.maximum(cut_ws, cut_hs) * sc_his * 2.35 + 20.0) >= max(bw, bh)
-            valid = unplaced_mask & fits_inside & not_tiny
-        else:
-            valid = unplaced_mask & fits_inside
-
-        if not valid.any():
-            valid = unplaced_mask
-
-        row = sim_mat[m_i].copy()
-        if not is_cluster:
-            b_ar = math.log(max(0.1, bw / bh))
-            ar_bonus = 0.08 * np.exp(-0.5 * ((cut_ars - b_ar) / 0.48) ** 2)
-            row = row + ar_bonus
-        if not is_grid_sheet:
-            # Soft scale consistency bonus relative to sheet scale s_sh
-            s_sh_arr = np.array([bounds_by_sheet[c.sheet_index][0] for c in cutouts], dtype=np.float32)
-            sc_ratio = np.abs(np.log(np.maximum(0.1, sc_fit_arr / np.maximum(0.1, s_sh_arr))))
-            if not is_cluster:
-                row = row + 0.06 * np.exp(-0.5 * (sc_ratio / 0.38) ** 2)
-
-        row = np.where(valid, row, -99.0)
-        order = np.argsort(row)[::-1][:top_k]
-        top_list: List[Tuple[int, float, float]] = []
-        for idx_c in order:
-            v = float(row[idx_c])
-            if v <= -50.0:
-                break
-            sc_clamped = float(np.clip(sc_fit_arr[idx_c], sc_los[idx_c], sc_his[idx_c]))
-            top_list.append((int(idx_c), v, sc_clamped))
-        results.append(top_list)
-    return results
 
 
 def _run_grid_diff_inverse_on_kit(cfg: Dict[str, Any], reg: ModelRegistry) -> Dict[str, Any]:
@@ -1578,8 +1189,6 @@ def _run_grid_diff_inverse_on_kit(cfg: Dict[str, Any], reg: ModelRegistry) -> Di
         render_order_by_id=final_ro_by_id,
         layer0_cutout=l0_cutout,
         fg_diff_mask=fg_diff_mask,
-        total_extracted=n_cutouts,
-        global_ssim=final_ssim,
     )
     t_de_tot = time.perf_counter() - t_de0
     total_sec = time.perf_counter() - t_start
