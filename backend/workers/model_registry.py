@@ -110,13 +110,17 @@ class ModelRegistry:
             self._device, self._loaded = "cpu", True
             return
 
-        import torch
-        if not torch.cuda.is_available():
-            raise RuntimeError("CV_ENGINE=gpu requested, but CUDA GPU is not available")
         if (est_gb := self.estimated_vram_gb()) > MAX_VRAM_GB:
             raise RuntimeError(f"Estimated VRAM {est_gb:.2f} GB exceeds {MAX_VRAM_GB:.1f} GB guardrail")
         if (missing := self.missing_weights()) and not allow_missing_weights:
             raise FileNotFoundError(f"Missing {len(missing)} GPU model weights under {self.weights_dir} (e.g. {', '.join(str(p) for p in missing[:4])}). Run `make download-models` or set CV_ENGINE=lite.")
+
+        try:
+            import torch
+        except ImportError as exc:
+            raise RuntimeError("CV_ENGINE=gpu requested, but PyTorch is not installed. Run `./install.sh --gpu` or set CV_ENGINE=lite.") from exc
+        if not torch.cuda.is_available():
+            raise RuntimeError("CV_ENGINE=gpu requested, but CUDA GPU is not available")
 
         self._device = "cuda:0"
         with torch.inference_mode():

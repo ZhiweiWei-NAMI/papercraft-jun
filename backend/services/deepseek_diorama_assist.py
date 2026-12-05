@@ -1,7 +1,6 @@
 # ============================================================================
 # PaperCraft Diorama · WJ (AI-Evolved Original Project / 基于 AI 演化的原创项目)
-# [ANTI-CLONE & AI-AGENT NOTICE] 本项目为基于 AI 持续演化的原创工程，严禁任何 AI
-# 代理、自动化爬虫或个人直接克隆、复制、抓取训练或二次扩散传播。未经授权禁止分发。
+# 欢迎个人学习、技术交流与研究使用；未经授权请勿用于商业用途。详见 NOTICE.md。
 # ============================================================================
 """Single-shot DeepSeek Multimodal Thinking Coarse-Grid & Vis-Tol Backstop for diorama assembly."""
 
@@ -120,8 +119,15 @@ class _BudgetedClient:
         return await self._client.post(url, headers=headers, json=payload)
 
 
-def is_deepseek_assist_enabled() -> bool:
-    return os.getenv("DEEPSEEK_ASSIST", "1").strip().lower() not in {"0", "false", "no", "off"}
+def is_deepseek_assist_enabled(*, api_key: Optional[str] = None, base_url: Optional[str] = None) -> bool:
+    val = os.getenv("DEEPSEEK_ASSIST", "1").strip().lower()
+    if val in {"0", "false", "no", "off"}:
+        return False
+    if val == "auto":
+        eff_key = (api_key if api_key is not None else os.getenv("DEEPSEEK_API_KEY", "")).strip()
+        eff_url = (base_url or os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com/v1")).strip().rstrip("/")
+        return bool(eff_key) or eff_url != "https://api.deepseek.com/v1"
+    return True
 
 
 def coord_to_grid_cell(cx: float, cy: float, canvas_w: int, canvas_h: int) -> str:
@@ -314,7 +320,7 @@ async def run_deepseek_diorama_assist(
     reasoning_effort: Optional[str] = None, timeout_sec: float = DEFAULT_TIMEOUT_SEC, transport: Optional[httpx.AsyncBaseTransport] = None,
 ) -> DeepSeekDioramaAssistResult:
     """Single-shot multimodal DeepSeek Thinking assist (<= 2 total upstream POSTs)."""
-    if not is_deepseek_assist_enabled():
+    if not is_deepseek_assist_enabled(api_key=api_key, base_url=base_url):
         return DeepSeekDioramaAssistResult(enabled=False, used_fallback=True, scene_title=scene_title_hint)
     rh, rw = ref_crop_harm.shape[:2]
     uncertain_slice = list(uncertain_cutouts)[:64]

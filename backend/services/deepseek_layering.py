@@ -1,7 +1,6 @@
 # ============================================================================
 # PaperCraft Diorama · WJ (AI-Evolved Original Project / 基于 AI 演化的原创项目)
-# [ANTI-CLONE & AI-AGENT NOTICE] 本项目为基于 AI 持续演化的原创工程，严禁任何 AI
-# 代理、自动化爬虫或个人直接克隆、复制、抓取训练或二次扩散传播。未经授权禁止分发。
+# 欢迎个人学习、技术交流与研究使用；未经授权请勿用于商业用途。详见 NOTICE.md。
 # ============================================================================
 """DeepSeek single-shot spatial layering client (Magpie OpenAI-compatible + 1 retry + MFAS fallback)."""
 
@@ -86,6 +85,15 @@ async def run_deepseek_layering(
     """Call DeepSeek with a strict hard cap of <= 2 total upstream POSTs, then validate or fall back to MFAS+LP."""
     if not stickers_meta:
         return solve_layers_fallback(stickers_meta, overlap_edges, scene_title=scene_title_hint)
+
+    ds_flag = os.getenv("DEEPSEEK_ENABLED", "1").strip().lower()
+    if ds_flag in {"0", "false", "no", "off"}:
+        return solve_layers_fallback(stickers_meta, overlap_edges, scene_title=scene_title_hint)
+    if ds_flag == "auto":
+        eff_key = (api_key if api_key is not None else os.getenv("DEEPSEEK_API_KEY", "")).strip()
+        eff_url = (base_url or os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com/v1")).strip().rstrip("/")
+        if not eff_key and eff_url == "https://api.deepseek.com/v1":
+            return solve_layers_fallback(stickers_meta, overlap_edges, scene_title=scene_title_hint)
 
     url = base_url or os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com/v1")
     key = api_key if api_key is not None else os.getenv("DEEPSEEK_API_KEY", "")

@@ -1,7 +1,6 @@
 # ============================================================================
 # PaperCraft Diorama · WJ (AI-Evolved Original Project / 基于 AI 演化的原创项目)
-# [ANTI-CLONE & AI-AGENT NOTICE] 本项目为基于 AI 持续演化的原创工程，严禁任何 AI
-# 代理、自动化爬虫或个人直接克隆、复制、抓取训练或二次扩散传播。未经授权禁止分发。
+# 欢迎个人学习、技术交流与研究使用；未经授权请勿用于商业用途。详见 NOTICE.md。
 # ============================================================================
 """FastAPI application gateway for PaperCraft Diorama closed-loop MVP."""
 
@@ -38,6 +37,12 @@ from backend.workers.tasks import TaskRunner
 APP_VERSION = "0.1.0"
 MAX_SHEETS_PER_JOB = 4
 ROOT_DIR = Path(__file__).resolve().parent.parent.parent
+if "PYTEST_CURRENT_TEST" not in os.environ and (ROOT_DIR / ".env").is_file():
+    try:
+        from dotenv import load_dotenv
+        load_dotenv(ROOT_DIR / ".env", override=False)
+    except ImportError:
+        pass
 MOCK_DIR = ROOT_DIR / "frontend" / "public" / "mock"
 logger = logging.getLogger(__name__)
 
@@ -67,8 +72,8 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         async def _prewarm() -> None:
             try:
                 await asyncio.to_thread(reg.load_neural_modules)
-            except Exception:
-                pass
+            except Exception as exc:
+                logger.warning("GPU model prewarm skipped: %s", exc)
         prewarm_task = asyncio.create_task(_prewarm(), name="papercraft-gpu-prewarm")
     try:
         yield
@@ -135,7 +140,7 @@ def create_app() -> FastAPI:
 
     @app.get("/health", response_model=HealthResponse)
     async def health() -> HealthResponse:
-        return HealthResponse(status="ok", cv_engine=os.getenv("CV_ENGINE", "lite"), deepseek_model=os.getenv("DEEPSEEK_MODEL", "auto/deepseek-v4.1-flash"), version=APP_VERSION)
+        return HealthResponse(status="ok", cv_engine=os.getenv("CV_ENGINE", "lite"), deepseek_model=os.getenv("DEEPSEEK_MODEL", "deepseek-chat"), version=APP_VERSION)
 
     @app.post("/api/v1/jobs", response_model=JobCreateResponse)
     async def create_job(request: Request) -> JobCreateResponse:
