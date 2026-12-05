@@ -1,0 +1,89 @@
+/* Upload wizard extras: live transfer progress + closed paper-boundary overlay (tokens from index.css). */
+
+/* ---- transfer progress (uploading trays) ---- */
+.upl-prog {
+  display: block;
+  flex: 1 1 90px;
+  min-width: 70px;
+  height: 7px;
+  overflow: hidden;
+  background: var(--paper-card);
+  border: 1.5px solid var(--ink-primary);
+  border-radius: 2px;
+}
+.upl-prog > i {
+  display: block;
+  height: 100%;
+  background: var(--accent-vermilion);
+  transition: width 120ms linear;
+}
+
+/* ---- closed boundary ---- */
+.upl-cb {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+.upl-cb__layer {
+  position: absolute;
+}
+.upl-cb__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.upl-cb__casing {
+  fill: none;
+  stroke: rgba(255, 253, 248, 0.92);
+  stroke-width: 4.5;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.upl-cb__line {
+  fill: rgba(217, 79, 51, 0.07);
+  stroke: var(--accent-vermilion);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.upl-cb__pin {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  margin: -5.5px 0 0 -5.5px;
+  background: var(--accent-vermilion);
+  border: 2px solid var(--paper-card);
+  border-radius: 50%;
+  box-shadow: 1px 1px 0 var(--ink-primary);
+}
+.upl-cb__pill {
+  position: absolute;
+  left: 50%;
+  top: 52px;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  color: var(--paper-card);
+  background: var(--accent-sage);
+  border: 1.5px solid var(--ink-primary);
+  border-radius: 3px;
+  box-shadow: 2px 2px 0 var(--ink-primary);
+}
+.upl-cb__pill b {
+  font-size: 12px;
+  line-height: 1;
+}
+@media (max-width: 640px) {
+  .upl-cb__pill {
+    top: 46px;
+    font-size: 10px;
+  }
+}

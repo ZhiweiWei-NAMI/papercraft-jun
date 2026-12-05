@@ -1,0 +1,1174 @@
+{
+  "scene_id": "scene_04_station_28",
+  "title": "森林车站",
+  "sheet_size": [
+    1600,
+    1200
+  ],
+  "reference_size": [
+    1280,
+    960
+  ],
+  "n_layers": 6,
+  "stickers": [
+    {
+      "id": 1,
+      "layer_id": 0,
+      "render_order": 0,
+      "sheet_bbox": [
+        28,
+        71,
+        183,
+        226
+      ],
+      "ref_bbox": [
+        719,
+        80,
+        899,
+        260
+      ],
+      "transform": {
+        "cx": 808.73,
+        "cy": 169.39,
+        "scale": 1.1659,
+        "rotation_deg": -16.49
+      }
+    },
+    {
+      "id": 2,
+      "layer_id": 0,
+      "render_order": 1,
+      "sheet_bbox": [
+        291,
+        93,
+        416,
+        190
+      ],
+      "ref_bbox": [
+        711,
+        138,
+        832,
+        235
+      ],
+      "transform": {
+        "cx": 771.06,
+        "cy": 185.59,
+        "scale": 0.9138,
+        "rotation_deg": 4.44
+      }
+    },
+    {
+      "id": 3,
+      "layer_id": 0,
+      "render_order": 2,
+      "sheet_bbox": [
+        520,
+        82,
+        635,
+        179
+      ],
+      "ref_bbox": [
+        574,
+        151,
+        689,
+        267
+      ],
+      "transform": {
+        "cx": 643.85,
+        "cy": 208.24,
+        "scale": 1.0538,
+        "rotation_deg": 18.36
+      }
+    },
+    {
+      "id": 4,
+      "layer_id": 0,
+      "render_order": 3,
+      "sheet_bbox": [
+        730,
+        111,
+        853,
+        198
+      ],
+      "ref_bbox": [
+        647,
+        116,
+        771,
+        212
+      ],
+      "transform": {
+        "cx": 708.87,
+        "cy": 163.83,
+        "scale": 1.0319,
+        "rotation_deg": 20.28
+      }
+    },
+    {
+      "id": 5,
+      "layer_id": 0,
+      "render_order": 4,
+      "sheet_bbox": [
+        956,
+        92,
+        1083,
+        219
+      ],
+      "ref_bbox": [
+        702,
+        124,
+        821,
+        243
+      ],
+      "transform": {
+        "cx": 761.25,
+        "cy": 183.44,
+        "scale": 0.9414,
+        "rotation_deg": -6.16
+      }
+    },
+    {
+      "id": 6,
+      "layer_id": 1,
+      "render_order": 5,
+      "sheet_bbox": [
+        1164,
+        96,
+        1323,
+        219
+      ],
+      "ref_bbox": [
+        147,
+        206,
+        296,
+        323
+      ],
+      "transform": {
+        "cx": 221.63,
+        "cy": 264.66,
+        "scale": 0.927,
+        "rotation_deg": -1.0
+      }
+    },
+    {
+      "id": 7,
+      "layer_id": 1,
+      "render_order": 6,
+      "sheet_bbox": [
+        1411,
+        83,
+        1532,
+        186
+      ],
+      "ref_bbox": [
+        360,
+        284,
+        510,
+        426
+      ],
+      "transform": {
+        "cx": 444.48,
+        "cy": 358.16,
+        "scale": 1.2665,
+        "rotation_deg": 11.33
+      }
+    },
+    {
+      "id": 8,
+      "layer_id": 1,
+      "render_order": 7,
+      "sheet_bbox": [
+        25,
+        394,
+        184,
+        507
+      ],
+      "ref_bbox": [
+        331,
+        290,
+        527,
+        438
+      ],
+      "transform": {
+        "cx": 428.06,
+        "cy": 363.46,
+        "scale": 1.255,
+        "rotation_deg": -16.31
+      }
+    },
+    {
+      "id": 9,
+      "layer_id": 1,
+      "render_order": 8,
+      "sheet_bbox": [
+        279,
+        384,
+        426,
+        531
+      ],
+      "ref_bbox": [
+        516,
+        157,
+        671,
+        313
+      ],
+      "transform": {
+        "cx": 592.71,
+        "cy": 234.42,
+        "scale": 1.0603,
+        "rotation_deg": -21.2
+      }
+    },
+    {
+      "id": 10,
+      "layer_id": 1,
+      "render_order": 9,
+      "sheet_bbox": [
+        496,
+        392,
+        641,
+        505
+      ],
+      "ref_bbox": [
+        611,
+        247,
+        839,
+        452
+      ],
+      "transform": {
+        "cx": 724.64,
+        "cy": 349.93,
+        "scale": 1.2945,
+        "rotation_deg": 21.57
+      }
+    },
+    {
+      "id": 11,
+      "layer_id": 2,
+      "render_order": 10,
+      "sheet_bbox": [
+        727,
+        372,
+        886,
+        507
+      ],
+      "ref_bbox": [
+        572,
+        260,
+        767,
+        450
+      ],
+      "transform": {
+        "cx": 686.83,
+        "cy": 358.13,
+        "scale": 1.2683,
+        "rotation_deg": 14.09
+      }
+    },
+    {
+      "id": 12,
+      "layer_id": 2,
+      "render_order": 11,
+      "sheet_bbox": [
+        953,
+        392,
+        1092,
+        491
+      ],
+      "ref_bbox": [
+        578,
+        137,
+        724,
+        246
+      ],
+      "transform": {
+        "cx": 651.14,
+        "cy": 191.69,
+        "scale": 1.0632,
+        "rotation_deg": -15.8
+      }
+    },
+    {
+      "id": 13,
+      "layer_id": 2,
+      "render_order": 12,
+      "sheet_bbox": [
+        1189,
+        396,
+        1298,
+        505
+      ],
+      "ref_bbox": [
+        570,
+        167,
+        699,
+        297
+      ],
+      "transform": {
+        "cx": 634.77,
+        "cy": 231.84,
+        "scale": 1.1911,
+        "rotation_deg": -1.51
+      }
+    },
+    {
+      "id": 14,
+      "layer_id": 2,
+      "render_order": 13,
+      "sheet_bbox": [
+        1415,
+        394,
+        1542,
+        493
+      ],
+      "ref_bbox": [
+        562,
+        138,
+        722,
+        277
+      ],
+      "transform": {
+        "cx": 641.65,
+        "cy": 207.0,
+        "scale": 1.0752,
+        "rotation_deg": -16.13
+      }
+    },
+    {
+      "id": 15,
+      "layer_id": 3,
+      "render_order": 14,
+      "sheet_bbox": [
+        46,
+        660,
+        203,
+        793
+      ],
+      "ref_bbox": [
+        597,
+        168,
+        750,
+        310
+      ],
+      "transform": {
+        "cx": 681.74,
+        "cy": 244.91,
+        "scale": 0.9927,
+        "rotation_deg": 8.94
+      }
+    },
+    {
+      "id": 16,
+      "layer_id": 3,
+      "render_order": 15,
+      "sheet_bbox": [
+        301,
+        707,
+        408,
+        784
+      ],
+      "ref_bbox": [
+        828,
+        489,
+        926,
+        560
+      ],
+      "transform": {
+        "cx": 876.77,
+        "cy": 523.85,
+        "scale": 0.9122,
+        "rotation_deg": 8.64
+      }
+    },
+    {
+      "id": 17,
+      "layer_id": 3,
+      "render_order": 16,
+      "sheet_bbox": [
+        488,
+        672,
+        643,
+        827
+      ],
+      "ref_bbox": [
+        213,
+        496,
+        383,
+        667
+      ],
+      "transform": {
+        "cx": 298.09,
+        "cy": 581.51,
+        "scale": 1.1031,
+        "rotation_deg": 6.71
+      }
+    },
+    {
+      "id": 18,
+      "layer_id": 3,
+      "render_order": 17,
+      "sheet_bbox": [
+        715,
+        696,
+        868,
+        815
+      ],
+      "ref_bbox": [
+        538,
+        125,
+        753,
+        306
+      ],
+      "transform": {
+        "cx": 645.84,
+        "cy": 215.5,
+        "scale": 1.2464,
+        "rotation_deg": -10.65
+      }
+    },
+    {
+      "id": 19,
+      "layer_id": 3,
+      "render_order": 18,
+      "sheet_bbox": [
+        958,
+        699,
+        1077,
+        800
+      ],
+      "ref_bbox": [
+        388,
+        502,
+        495,
+        598
+      ],
+      "transform": {
+        "cx": 438.07,
+        "cy": 556.34,
+        "scale": 0.9114,
+        "rotation_deg": -4.72
+      }
+    },
+    {
+      "id": 20,
+      "layer_id": 4,
+      "render_order": 19,
+      "sheet_bbox": [
+        1191,
+        713,
+        1302,
+        792
+      ],
+      "ref_bbox": [
+        550,
+        586,
+        680,
+        682
+      ],
+      "transform": {
+        "cx": 614.7,
+        "cy": 634.33,
+        "scale": 1.1851,
+        "rotation_deg": 12.79
+      }
+    },
+    {
+      "id": 21,
+      "layer_id": 4,
+      "render_order": 20,
+      "sheet_bbox": [
+        1412,
+        683,
+        1569,
+        840
+      ],
+      "ref_bbox": [
+        953,
+        536,
+        1105,
+        687
+      ],
+      "transform": {
+        "cx": 1028.85,
+        "cy": 611.7,
+        "scale": 0.9653,
+        "rotation_deg": 11.6
+      }
+    },
+    {
+      "id": 22,
+      "layer_id": 4,
+      "render_order": 21,
+      "sheet_bbox": [
+        63,
+        997,
+        188,
+        1094
+      ],
+      "ref_bbox": [
+        669,
+        668,
+        790,
+        768
+      ],
+      "transform": {
+        "cx": 729.79,
+        "cy": 717.97,
+        "scale": 0.8831,
+        "rotation_deg": 7.99
+      }
+    },
+    {
+      "id": 23,
+      "layer_id": 4,
+      "render_order": 22,
+      "sheet_bbox": [
+        265,
+        990,
+        406,
+        1110
+      ],
+      "ref_bbox": [
+        628,
+        696,
+        765,
+        831
+      ],
+      "transform": {
+        "cx": 683.51,
+        "cy": 764.05,
+        "scale": 1.0051,
+        "rotation_deg": -15.08
+      }
+    },
+    {
+      "id": 24,
+      "layer_id": 4,
+      "render_order": 23,
+      "sheet_bbox": [
+        510,
+        999,
+        637,
+        1090
+      ],
+      "ref_bbox": [
+        306,
+        649,
+        466,
+        771
+      ],
+      "transform": {
+        "cx": 386.35,
+        "cy": 709.95,
+        "scale": 1.2806,
+        "rotation_deg": -18.48
+      }
+    },
+    {
+      "id": 25,
+      "layer_id": 5,
+      "render_order": 24,
+      "sheet_bbox": [
+        734,
+        991,
+        843,
+        1100
+      ],
+      "ref_bbox": [
+        640,
+        614,
+        782,
+        756
+      ],
+      "transform": {
+        "cx": 711.3,
+        "cy": 685.17,
+        "scale": 1.3105,
+        "rotation_deg": -17.61
+      }
+    },
+    {
+      "id": 26,
+      "layer_id": 5,
+      "render_order": 25,
+      "sheet_bbox": [
+        943,
+        1005,
+        1088,
+        1118
+      ],
+      "ref_bbox": [
+        960,
+        769,
+        1122,
+        914
+      ],
+      "transform": {
+        "cx": 1040.36,
+        "cy": 840.73,
+        "scale": 0.9194,
+        "rotation_deg": 21.44
+      }
+    },
+    {
+      "id": 27,
+      "layer_id": 5,
+      "render_order": 26,
+      "sheet_bbox": [
+        1174,
+        981,
+        1327,
+        1111
+      ],
+      "ref_bbox": [
+        332,
+        636,
+        499,
+        799
+      ],
+      "transform": {
+        "cx": 429.47,
+        "cy": 718.88,
+        "scale": 1.1279,
+        "rotation_deg": 14.28
+      }
+    },
+    {
+      "id": 28,
+      "layer_id": 5,
+      "render_order": 27,
+      "sheet_bbox": [
+        1396,
+        995,
+        1551,
+        1106
+      ],
+      "ref_bbox": [
+        365,
+        691,
+        498,
+        788
+      ],
+      "transform": {
+        "cx": 431.47,
+        "cy": 739.19,
+        "scale": 0.8599,
+        "rotation_deg": -6.3
+      }
+    }
+  ],
+  "overlap_edges": [
+    {
+      "pair": [
+        1,
+        2
+      ],
+      "winner": 2,
+      "loser": 1,
+      "overlap_px": 9253
+    },
+    {
+      "pair": [
+        1,
+        4
+      ],
+      "winner": 4,
+      "loser": 1,
+      "overlap_px": 3172
+    },
+    {
+      "pair": [
+        1,
+        5
+      ],
+      "winner": 5,
+      "loser": 1,
+      "overlap_px": 9364
+    },
+    {
+      "pair": [
+        1,
+        18
+      ],
+      "winner": 18,
+      "loser": 1,
+      "overlap_px": 1099
+    },
+    {
+      "pair": [
+        2,
+        4
+      ],
+      "winner": 4,
+      "loser": 2,
+      "overlap_px": 3450
+    },
+    {
+      "pair": [
+        2,
+        5
+      ],
+      "winner": 5,
+      "loser": 2,
+      "overlap_px": 8785
+    },
+    {
+      "pair": [
+        2,
+        12
+      ],
+      "winner": 12,
+      "loser": 2,
+      "overlap_px": 327
+    },
+    {
+      "pair": [
+        2,
+        14
+      ],
+      "winner": 14,
+      "loser": 2,
+      "overlap_px": 75
+    },
+    {
+      "pair": [
+        2,
+        18
+      ],
+      "winner": 18,
+      "loser": 2,
+      "overlap_px": 1950
+    },
+    {
+      "pair": [
+        3,
+        4
+      ],
+      "winner": 4,
+      "loser": 3,
+      "overlap_px": 468
+    },
+    {
+      "pair": [
+        3,
+        9
+      ],
+      "winner": 9,
+      "loser": 3,
+      "overlap_px": 4580
+    },
+    {
+      "pair": [
+        3,
+        10
+      ],
+      "winner": 10,
+      "loser": 3,
+      "overlap_px": 296
+    },
+    {
+      "pair": [
+        3,
+        12
+      ],
+      "winner": 12,
+      "loser": 3,
+      "overlap_px": 5308
+    },
+    {
+      "pair": [
+        3,
+        13
+      ],
+      "winner": 13,
+      "loser": 3,
+      "overlap_px": 5955
+    },
+    {
+      "pair": [
+        3,
+        14
+      ],
+      "winner": 14,
+      "loser": 3,
+      "overlap_px": 6009
+    },
+    {
+      "pair": [
+        3,
+        15
+      ],
+      "winner": 15,
+      "loser": 3,
+      "overlap_px": 2096
+    },
+    {
+      "pair": [
+        3,
+        18
+      ],
+      "winner": 18,
+      "loser": 3,
+      "overlap_px": 6246
+    },
+    {
+      "pair": [
+        4,
+        5
+      ],
+      "winner": 5,
+      "loser": 4,
+      "overlap_px": 4239
+    },
+    {
+      "pair": [
+        4,
+        12
+      ],
+      "winner": 12,
+      "loser": 4,
+      "overlap_px": 3938
+    },
+    {
+      "pair": [
+        4,
+        13
+      ],
+      "winner": 13,
+      "loser": 4,
+      "overlap_px": 437
+    },
+    {
+      "pair": [
+        4,
+        14
+      ],
+      "winner": 14,
+      "loser": 4,
+      "overlap_px": 2823
+    },
+    {
+      "pair": [
+        4,
+        15
+      ],
+      "winner": 15,
+      "loser": 4,
+      "overlap_px": 771
+    },
+    {
+      "pair": [
+        4,
+        18
+      ],
+      "winner": 18,
+      "loser": 4,
+      "overlap_px": 5808
+    },
+    {
+      "pair": [
+        5,
+        12
+      ],
+      "winner": 12,
+      "loser": 5,
+      "overlap_px": 902
+    },
+    {
+      "pair": [
+        5,
+        14
+      ],
+      "winner": 14,
+      "loser": 5,
+      "overlap_px": 235
+    },
+    {
+      "pair": [
+        5,
+        18
+      ],
+      "winner": 18,
+      "loser": 5,
+      "overlap_px": 2733
+    },
+    {
+      "pair": [
+        7,
+        8
+      ],
+      "winner": 8,
+      "loser": 7,
+      "overlap_px": 9677
+    },
+    {
+      "pair": [
+        9,
+        10
+      ],
+      "winner": 10,
+      "loser": 9,
+      "overlap_px": 240
+    },
+    {
+      "pair": [
+        9,
+        12
+      ],
+      "winner": 12,
+      "loser": 9,
+      "overlap_px": 5934
+    },
+    {
+      "pair": [
+        9,
+        13
+      ],
+      "winner": 13,
+      "loser": 9,
+      "overlap_px": 9781
+    },
+    {
+      "pair": [
+        9,
+        14
+      ],
+      "winner": 14,
+      "loser": 9,
+      "overlap_px": 8821
+    },
+    {
+      "pair": [
+        9,
+        15
+      ],
+      "winner": 15,
+      "loser": 9,
+      "overlap_px": 3163
+    },
+    {
+      "pair": [
+        9,
+        18
+      ],
+      "winner": 18,
+      "loser": 9,
+      "overlap_px": 14612
+    },
+    {
+      "pair": [
+        10,
+        11
+      ],
+      "winner": 11,
+      "loser": 10,
+      "overlap_px": 13588
+    },
+    {
+      "pair": [
+        10,
+        13
+      ],
+      "winner": 13,
+      "loser": 10,
+      "overlap_px": 1105
+    },
+    {
+      "pair": [
+        10,
+        14
+      ],
+      "winner": 14,
+      "loser": 10,
+      "overlap_px": 86
+    },
+    {
+      "pair": [
+        10,
+        15
+      ],
+      "winner": 15,
+      "loser": 10,
+      "overlap_px": 3672
+    },
+    {
+      "pair": [
+        10,
+        18
+      ],
+      "winner": 18,
+      "loser": 10,
+      "overlap_px": 1746
+    },
+    {
+      "pair": [
+        11,
+        15
+      ],
+      "winner": 15,
+      "loser": 11,
+      "overlap_px": 1158
+    },
+    {
+      "pair": [
+        11,
+        18
+      ],
+      "winner": 18,
+      "loser": 11,
+      "overlap_px": 266
+    },
+    {
+      "pair": [
+        12,
+        13
+      ],
+      "winner": 13,
+      "loser": 12,
+      "overlap_px": 7127
+    },
+    {
+      "pair": [
+        12,
+        14
+      ],
+      "winner": 14,
+      "loser": 12,
+      "overlap_px": 10569
+    },
+    {
+      "pair": [
+        12,
+        15
+      ],
+      "winner": 15,
+      "loser": 12,
+      "overlap_px": 2821
+    },
+    {
+      "pair": [
+        12,
+        18
+      ],
+      "winner": 18,
+      "loser": 12,
+      "overlap_px": 12207
+    },
+    {
+      "pair": [
+        13,
+        14
+      ],
+      "winner": 14,
+      "loser": 13,
+      "overlap_px": 9960
+    },
+    {
+      "pair": [
+        13,
+        15
+      ],
+      "winner": 15,
+      "loser": 13,
+      "overlap_px": 5712
+    },
+    {
+      "pair": [
+        13,
+        18
+      ],
+      "winner": 18,
+      "loser": 13,
+      "overlap_px": 12846
+    },
+    {
+      "pair": [
+        14,
+        15
+      ],
+      "winner": 15,
+      "loser": 14,
+      "overlap_px": 4648
+    },
+    {
+      "pair": [
+        14,
+        18
+      ],
+      "winner": 18,
+      "loser": 14,
+      "overlap_px": 14533
+    },
+    {
+      "pair": [
+        15,
+        18
+      ],
+      "winner": 18,
+      "loser": 15,
+      "overlap_px": 8406
+    },
+    {
+      "pair": [
+        20,
+        25
+      ],
+      "winner": 25,
+      "loser": 20,
+      "overlap_px": 1174
+    },
+    {
+      "pair": [
+        22,
+        23
+      ],
+      "winner": 23,
+      "loser": 22,
+      "overlap_px": 1493
+    },
+    {
+      "pair": [
+        22,
+        25
+      ],
+      "winner": 25,
+      "loser": 22,
+      "overlap_px": 7441
+    },
+    {
+      "pair": [
+        23,
+        25
+      ],
+      "winner": 25,
+      "loser": 23,
+      "overlap_px": 1819
+    },
+    {
+      "pair": [
+        24,
+        27
+      ],
+      "winner": 27,
+      "loser": 24,
+      "overlap_px": 8065
+    },
+    {
+      "pair": [
+        24,
+        28
+      ],
+      "winner": 28,
+      "loser": 24,
+      "overlap_px": 5411
+    },
+    {
+      "pair": [
+        27,
+        28
+      ],
+      "winner": 28,
+      "loser": 27,
+      "overlap_px": 8715
+    }
+  ]
+}

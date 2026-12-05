@@ -1,0 +1,36 @@
+# Virtual environments & Python artifacts
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node & Frontend build artifacts
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+playwright-report/
+test-results/
+
+# Large model weights & runtime data
+weights/
+data/
+*.ckpt
+*.safetensors
+*.pt
+*.pth
+*.onnx
+
+# Environment & local secrets
+.env
+.env.local
+.env.*.local
+
+# OS / Editor
+.DS_Store
+*.swp
+*.swo

@@ -1,0 +1,92 @@
+# PaperCraft Diorama — Closed-Loop MVP Backend Architecture Blueprint
+# Source: Authenticated Codex ASTRA (codex/gpt-6.2-astra, reasoning_effort=max, read-only)
+# Thread: 01a23abb-2ebf-76c3-8ad6-978bc4e1fb0d
+
+MODULE: backend/app/db.py
+RESPONSIBILITY: Database persists jobs, upload quality reports, scene manifests, and daily ImageGen usage on one aiosqlite connection. [backend/app/db.py:77, backend/app/db.py:131, backend/app/db.py:143]
+SIGNATURES: class Database [backend/app/db.py:131]
+  NotFoundError(LookupError), RevisionConflictError(RuntimeError), JobConflictError(RuntimeError) [backend/app/db.py:32, backend/app/db.py:36, backend/app/db.py:40]
+  JobValidationError(ValueError), QuotaExceededError(RuntimeError) [backend/app/db.py:44, backend/app/db.py:48]
+  utc_now_iso() -> str, utc_today_str() -> str, parse_sqlite_path(database_url: Optional[str] = None) -> str [backend/app/db.py:52, backend/app/db.py:56, backend/app/db.py:60]
+  Database.__init__(self, database_url: Optional[str] = None) -> None [backend/app/db.py:134]
+  async connect(self) -> None, async close(self) -> None, property conn(self) -> aiosqlite.Connection [backend/app/db.py:140, backend/app/db.py:153, backend/app/db.py:159]
+  async create_job(self, job_id: str) -> JobCreateResponse [backend/app/db.py:168]
+  async add_job_file(self, *, file_id: str, job_id: str, role: UploadRole, filename: str, storage_path: str, quality: UploadQualityReport, max_sheets: int = 4) -> List[str] [backend/app/db.py:181]
+  async get_job_upload_counts(self, job_id: str) -> Tuple[int, bool] [backend/app/db.py:258]
+  async get_passed_job_files(self, job_id: str) -> Tuple[List[Dict[str, Any]], Optional[Dict[str, Any]]] [backend/app/db.py:272]
+  async get_job(self, job_id: str) -> JobStatusResponse, async get_job_run_params(self, job_id: str) -> Tuple[Optional[str], bool] [backend/app/db.py:287, backend/app/db.py:308]
+  async update_job(self, job_id: str, *, status: Optional[JobStatus] = None, stage: Optional[JobStage] = None, progress: Optional[float] = None, message: Optional[str] = None, title: Optional[str] = None, use_vision: Optional[bool] = None, scene_id: Optional[str] = None, share_code: Optional[str] = None, error: Optional[str] = None) -> JobStatusResponse [backend/app/db.py:315]
+  async try_start_job(self, job_id: str, *, title: Optional[str], use_vision: bool) -> JobStatusResponse [backend/app/db.py:371]
+  async save_scene(self, manifest: SceneManifest, *, thumbnail_url: Optional[str] = None) -> SceneManifest [backend/app/db.py:417]
+  async _save_scene_unlocked(self, manifest: SceneManifest, *, thumbnail_url: Optional[str], now: str) -> None [backend/app/db.py:424]
+  async seed_scene_if_empty(self, manifest: SceneManifest, *, thumbnail_url: Optional[str] = None) -> bool [backend/app/db.py:453]
+  async list_scenes(self, limit: int = 20, offset: int = 0) -> SceneListResponse [backend/app/db.py:463]
+  async get_scene(self, scene_id: str) -> SceneManifest, async get_scene_by_share_code(self, share_code: str) -> SceneManifest [backend/app/db.py:493, backend/app/db.py:500]
+  async patch_scene(self, scene_id: str, patch: ScenePatchRequest) -> SceneManifest [backend/app/db.py:507]
+  async consume_imagegen_quota(self, user_id: str, *, daily_limit: int = 5, quota_date: Optional[str] = None) -> int [backend/app/db.py:619]
+  async refund_imagegen_quota(self, user_id: str, *, quota_date: Optional[str] = None) -> None [backend/app/db.py:657]
+  SCHEMA_DDL: jobs, job_files (FK->jobs ON DELETE CASCADE), scenes (share_code UNIQUE), imagegen_quota (PK user_id, quota_date) [backend/app/db.py:78-128]
+INVARIANTS:
+- SQLite WAL, synchronous=NORMAL, foreign_keys=ON, busy_timeout=5000.
+- add_job_file checks job status & 4-sheet limit under write lock; reference retake replaces prior reference row and returns superseded file paths for disk unlink.
+- get_job_upload_counts and get_passed_job_files filter passed=1; try_start_job requires >=1 passing sheet and 1 passing reference.
+- patch_scene validates finite floats, existing layer_ids, normalizes render_order 0..N-1, enforces expected_revision -> RevisionConflictError (409).
+- consume_imagegen_quota conditionally increments below daily_limit -> QuotaExceededError (429).
+DATA_FLOW: UploadQualityReport -> add_job_file -> passed input paths -> try_start_job. SceneManifest -> save_scene -> manifest_json -> validated scene/share reads.
+
+MODULE: backend/app/storage.py
+RESPONSIBILITY: LocalBundleStorage owns original uploads, per-job workdirs, published scene atlases, and generated image files. [backend/app/storage.py:42-103]
+SIGNATURES: class BundleStorage(Protocol), sanitize_id, sanitize_filename, LocalBundleStorage, R2BundleStorage, create_storage() [backend/app/storage.py:15-139]
+INVARIANTS:
+- Defaults: ./data/uploads, ./data/bundles, public prefix /bundles; path traversal sanitized.
+- publish_scene_assets copies packed assets and returns filename-to-URL map; save_generated_asset writes under generated/{subdir}/.
+DATA_FLOW: Uploaded bytes -> save_upload -> private Path. Packed files -> publish_scene_assets -> /bundles/{scene_id}/{filename} -> FileResponse.
+
+MODULE: backend/services/imagegen.py
+RESPONSIBILITY: repair_sticker and generate_sheet reserve daily quota, produce image bytes, and return published asset URLs with remaining quota. [backend/services/imagegen.py:193-260]
+SIGNATURES: _daily_quota_limit, load_sheet_prompt_template, _render_mock_repaired_sticker_png, _render_mock_sheet_png, _extract_image_bytes_from_chat, _call_upstream_imagegen, repair_sticker, generate_sheet [backend/services/imagegen.py:28-260]
+INVARIANTS:
+- Enforces IMAGEGEN_DAILY_QUOTA_PER_USER=5 -> HTTP 429 BEFORE upstream call; refunds quota on upstream exception.
+- Supports /images/generations (b64_json & url) and chat multimodal data:image extraction; deterministic PIL fallback when IMAGEGEN_API_KEY is empty.
+DATA_FLOW: StickerRepairRequest / SheetGenerateRequest -> consume_imagegen_quota -> image bytes -> save_generated_asset -> typed response.
+
+MODULE: backend/workers/pipeline.py
+RESPONSIBILITY: run_diorama_pipeline converts passing sheet/reference paths into a revision-1 SceneManifest with registered cutouts, validated layers, and published atlas URLs. [backend/workers/pipeline.py:66-192]
+SIGNATURES: ProgressCallback, _extract_and_harmonize_sync, run_diorama_pipeline [backend/workers/pipeline.py:33-205]
+INVARIANTS:
+- Emits flatten_cutout(0.15), register(0.38), depth_evidence(0.58), layering(0.72), packing(0.90); guards draw_som_image behind if use_vision.
+- run_deepseek_layering hard-capped at <=2 upstream POSTs (1 primary + 1 retry) + MFAS ILP & Depth-LP fallback.
+- finally clears cutouts/refs, runs GC, removes workdir, calls torch.cuda.empty_cache() in GPU mode.
+DATA_FLOW: Sheet/reference paths -> CutoutSticker list -> RegistrationOutput -> ValidatedLayeringResult -> AtlasPackResult -> SceneManifest.
+
+MODULE: backend/workers/tasks.py
+RESPONSIBILITY: TaskRunner serializes job execution within one process and exposes persisted progress plus live events to subscribers. [backend/workers/tasks.py:23-226]
+SIGNATURES: TaskRunner(start, stop, enqueue, _broadcast, _publish, subscribe, _run_job, _publish_terminal_failure, _worker_loop) [backend/workers/tasks.py:26-226]
+INVARIANTS:
+- Single asyncio.Queue + single consumer task; deduplicates queued/active IDs and skips terminal jobs.
+- Persists DB before broadcasting; late subscribers receive DB snapshot and close on terminal status.
+DATA_FLOW: job_id -> enqueue -> _worker_loop -> _run_job -> run_diorama_pipeline -> save_scene -> completed/done SSE event.
+
+MODULE: backend/app/main.py
+RESPONSIBILITY: create_app registers the 12 FastAPI routes; lifespan owns storage, SQLite, worker startup, mock seed, and shutdown. [backend/app/main.py:59-367]
+SIGNATURES: create_app() -> FastAPI, app = create_app(), lifespan, serve_bundle_asset, health, create_job, upload_file, start_job, get_job, stream_job_events, list_scenes, get_scene, get_shared_scene, patch_scene, repair_sticker, generate_sheet [backend/app/main.py:59-367]
+INVARIANTS:
+- Importing backend.app.main:app opens NO DB and touches NO CUDA.
+- upload_file enforces MAX_UPLOAD_BYTES + async run_upload_qc; stream_job_events serves text/event-stream SSE.
+DATA_FLOW: FastAPI request -> lifespan-owned db/storage/runner -> typed JSON response, FileResponse, or JobProgressEvent SSE stream.
+
+CROSS_MODULE_WIRING:
+- SceneManifest -> FastAPI app.openapi() -> export_openapi.py -> make gen-types -> frontend/src/api/schema.d.ts.
+- upload_file -> run_upload_qc -> save_upload -> add_job_file -> superseded-path unlink.
+- start_job -> try_start_job -> TaskRunner.enqueue -> get_passed_job_files -> run_diorama_pipeline.
+- _extract_and_harmonize_sync -> flatten_sheet_illumination -> harmonize_sheet_to_cardstock -> extract_cutouts_from_sheet -> harmonize_scene_lighting.
+- register_and_extract_evidence -> run_deepseek_layering -> validate_or_fallback / solve_layers_fallback -> pack_atlases -> save_scene -> SSE completed/done.
+- patch_scene -> revision-guarded UPDATE -> RevisionConflictError (409).
+- repair_sticker / generate_sheet -> consume_imagegen_quota -> QuotaExceededError (429) before upstream.
+
+CONTRACT_GAPS (ASTRA Round-1 findings, Coordinator-filtered):
+- [P1] backend/app/db.py:218 (add_job_file) — Rollback replacement transaction on failure before releasing write lock.
+- [P1] backend/workers/tasks.py:55 (TaskRunner) — Reconcile interrupted running jobs to failed on startup so restarts never leave 409-locked jobs.
+- [P1] backend/app/storage.py:83 (cleanup_workdir) — Restrict recursive deletion strictly to _work_{job_id} prefix beneath upload_dir.
+- [P1] backend/services/imagegen.py:221,255 (repair_sticker, generate_sheet) — Capture quota_date once at reservation and pass it to refund_imagegen_quota.
+- [P1] backend/services/atlas_packer.py:246 (pack_atlases) — Always publish WebP as color atlas URL while frontend TextureLoader uses WebP/PNG rather than KTX2.

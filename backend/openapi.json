@@ -1,0 +1,2021 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "PaperCraft Diorama API",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/jobs": {
+      "post": {
+        "summary": "Create Job",
+        "operationId": "create_job_api_v1_jobs_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobCreateResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/jobs/{job_id}/upload": {
+      "post": {
+        "summary": "Upload File",
+        "operationId": "upload_file_api_v1_jobs__job_id__upload_post",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_upload_file_api_v1_jobs__job_id__upload_post"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UploadFileResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/jobs/{job_id}/files/{file_id}": {
+      "delete": {
+        "summary": "Delete Job File",
+        "operationId": "delete_job_file_api_v1_jobs__job_id__files__file_id__delete",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job Id"
+            }
+          },
+          {
+            "name": "file_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "File Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteFileResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/jobs/{job_id}/files/{file_id}/objects": {
+      "get": {
+        "summary": "Get Sheet Objects",
+        "operationId": "get_sheet_objects_api_v1_jobs__job_id__files__file_id__objects_get",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job Id"
+            }
+          },
+          {
+            "name": "file_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "File Id"
+            }
+          },
+          {
+            "name": "refresh",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Refresh"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SheetObjectsResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/jobs/{job_id}/files/{file_id}/objects/point": {
+      "post": {
+        "summary": "Segment Sheet Object At Point",
+        "operationId": "segment_sheet_object_at_point_api_v1_jobs__job_id__files__file_id__objects_point_post",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job Id"
+            }
+          },
+          {
+            "name": "file_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "File Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PointSegmentRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PointSegmentResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/jobs/{job_id}/files/{file_id}/objects/{object_id}": {
+      "delete": {
+        "summary": "Remove Sheet Object",
+        "operationId": "remove_sheet_object_api_v1_jobs__job_id__files__file_id__objects__object_id__delete",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job Id"
+            }
+          },
+          {
+            "name": "file_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "File Id"
+            }
+          },
+          {
+            "name": "object_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Object Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SheetObjectsResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/jobs/{job_id}/start": {
+      "post": {
+        "summary": "Start Job",
+        "operationId": "start_job_api_v1_jobs__job_id__start_post",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/JobStartRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobStatusResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/jobs/{job_id}": {
+      "get": {
+        "summary": "Get Job",
+        "operationId": "get_job_api_v1_jobs__job_id__get",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobStatusResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/jobs/{job_id}/events": {
+      "get": {
+        "summary": "Stream Job Events",
+        "operationId": "stream_job_events_api_v1_jobs__job_id__events_get",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobProgressEvent"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/scenes": {
+      "get": {
+        "summary": "List Scenes",
+        "operationId": "list_scenes_api_v1_scenes_get",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 20,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SceneListResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/scenes/{scene_id}": {
+      "get": {
+        "summary": "Get Scene",
+        "operationId": "get_scene_api_v1_scenes__scene_id__get",
+        "parameters": [
+          {
+            "name": "scene_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Scene Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SceneManifest"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "summary": "Patch Scene",
+        "operationId": "patch_scene_api_v1_scenes__scene_id__patch",
+        "parameters": [
+          {
+            "name": "scene_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Scene Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ScenePatchRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SceneManifest"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/share/{share_code}": {
+      "get": {
+        "summary": "Get Shared Scene",
+        "operationId": "get_shared_scene_api_v1_share__share_code__get",
+        "parameters": [
+          {
+            "name": "share_code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Share Code"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SceneManifest"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/stickers/{sticker_id}/repair": {
+      "post": {
+        "summary": "Repair Sticker",
+        "operationId": "repair_sticker_api_v1_stickers__sticker_id__repair_post",
+        "parameters": [
+          {
+            "name": "sticker_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Sticker Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StickerRepairRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StickerRepairResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sheets/generate": {
+      "post": {
+        "summary": "Generate Sheet",
+        "operationId": "generate_sheet_api_v1_sheets_generate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SheetGenerateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SheetGenerateResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AtlasRect": {
+        "properties": {
+          "atlas_index": {
+            "type": "integer",
+            "title": "Atlas Index",
+            "default": 0
+          },
+          "u": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "U"
+          },
+          "v": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "V"
+          },
+          "w": {
+            "type": "number",
+            "maximum": 1.0,
+            "exclusiveMinimum": 0.0,
+            "title": "W"
+          },
+          "h": {
+            "type": "number",
+            "maximum": 1.0,
+            "exclusiveMinimum": 0.0,
+            "title": "H"
+          },
+          "pixel_w": {
+            "type": "integer",
+            "title": "Pixel W"
+          },
+          "pixel_h": {
+            "type": "integer",
+            "title": "Pixel H"
+          }
+        },
+        "type": "object",
+        "required": [
+          "u",
+          "v",
+          "w",
+          "h",
+          "pixel_w",
+          "pixel_h"
+        ],
+        "title": "AtlasRect"
+      },
+      "Body_upload_file_api_v1_jobs__job_id__upload_post": {
+        "properties": {
+          "role": {
+            "$ref": "#/components/schemas/UploadRole"
+          },
+          "file": {
+            "type": "string",
+            "contentMediaType": "application/octet-stream",
+            "title": "File"
+          },
+          "auto_crop": {
+            "type": "boolean",
+            "title": "Auto Crop",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "role",
+          "file"
+        ],
+        "title": "Body_upload_file_api_v1_jobs__job_id__upload_post"
+      },
+      "DeleteFileResponse": {
+        "properties": {
+          "deleted_file_id": {
+            "type": "string",
+            "title": "Deleted File Id"
+          },
+          "job_id": {
+            "type": "string",
+            "title": "Job Id"
+          },
+          "status": {
+            "$ref": "#/components/schemas/JobStatus"
+          },
+          "sheet_count": {
+            "type": "integer",
+            "title": "Sheet Count",
+            "default": 0
+          },
+          "has_reference": {
+            "type": "boolean",
+            "title": "Has Reference",
+            "default": false
+          },
+          "has_blank_card": {
+            "type": "boolean",
+            "title": "Has Blank Card",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "deleted_file_id",
+          "job_id",
+          "status"
+        ],
+        "title": "DeleteFileResponse"
+      },
+      "DetectedSheetObject": {
+        "properties": {
+          "object_id": {
+            "type": "string",
+            "title": "Object Id"
+          },
+          "index": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Index"
+          },
+          "bbox_norm": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "maxItems": 4,
+            "minItems": 4,
+            "title": "Bbox Norm"
+          },
+          "polygon_norm": {
+            "items": {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            "type": "array",
+            "title": "Polygon Norm"
+          },
+          "area_ratio": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Area Ratio",
+            "default": 0.0
+          },
+          "confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence",
+            "default": 0.9
+          },
+          "source": {
+            "$ref": "#/components/schemas/SheetObjectSource",
+            "default": "auto"
+          }
+        },
+        "type": "object",
+        "required": [
+          "object_id",
+          "index",
+          "bbox_norm"
+        ],
+        "title": "DetectedSheetObject"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "cv_engine": {
+            "type": "string",
+            "title": "Cv Engine"
+          },
+          "deepseek_model": {
+            "type": "string",
+            "title": "Deepseek Model"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "cv_engine",
+          "deepseek_model",
+          "version"
+        ],
+        "title": "HealthResponse"
+      },
+      "IdleAnim": {
+        "type": "string",
+        "enum": [
+          "none",
+          "sway_gentle",
+          "steam_rise",
+          "warm_glow",
+          "bob_soft"
+        ],
+        "title": "IdleAnim"
+      },
+      "JobCreateResponse": {
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "title": "Job Id"
+          },
+          "status": {
+            "$ref": "#/components/schemas/JobStatus"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "job_id",
+          "status",
+          "created_at"
+        ],
+        "title": "JobCreateResponse"
+      },
+      "JobProgressEvent": {
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "title": "Job Id"
+          },
+          "status": {
+            "$ref": "#/components/schemas/JobStatus"
+          },
+          "stage": {
+            "$ref": "#/components/schemas/JobStage"
+          },
+          "progress": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Progress"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "scene_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scene Id"
+          },
+          "share_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Share Code"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          }
+        },
+        "type": "object",
+        "required": [
+          "job_id",
+          "status",
+          "stage",
+          "progress",
+          "message"
+        ],
+        "title": "JobProgressEvent"
+      },
+      "JobStage": {
+        "type": "string",
+        "enum": [
+          "upload_qc",
+          "flatten_cutout",
+          "register",
+          "depth_evidence",
+          "layering",
+          "packing",
+          "done",
+          "error"
+        ],
+        "title": "JobStage"
+      },
+      "JobStartRequest": {
+        "properties": {
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "use_vision": {
+            "type": "boolean",
+            "title": "Use Vision",
+            "default": true
+          }
+        },
+        "type": "object",
+        "title": "JobStartRequest"
+      },
+      "JobStatus": {
+        "type": "string",
+        "enum": [
+          "pending",
+          "qc_passed",
+          "running",
+          "completed",
+          "failed"
+        ],
+        "title": "JobStatus"
+      },
+      "JobStatusResponse": {
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "title": "Job Id"
+          },
+          "status": {
+            "$ref": "#/components/schemas/JobStatus"
+          },
+          "stage": {
+            "$ref": "#/components/schemas/JobStage"
+          },
+          "progress": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Progress"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "sheet_count": {
+            "type": "integer",
+            "title": "Sheet Count",
+            "default": 0
+          },
+          "has_reference": {
+            "type": "boolean",
+            "title": "Has Reference",
+            "default": false
+          },
+          "has_blank_card": {
+            "type": "boolean",
+            "title": "Has Blank Card",
+            "default": false
+          },
+          "scene_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scene Id"
+          },
+          "share_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Share Code"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "job_id",
+          "status",
+          "stage",
+          "progress",
+          "message",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "JobStatusResponse"
+      },
+      "LayerMeta": {
+        "properties": {
+          "layer_id": {
+            "type": "integer",
+            "maximum": 31.0,
+            "minimum": 0.0,
+            "title": "Layer Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "highlight_hex": {
+            "type": "string",
+            "title": "Highlight Hex",
+            "default": "#FFE066"
+          },
+          "z_base": {
+            "type": "number",
+            "title": "Z Base"
+          }
+        },
+        "type": "object",
+        "required": [
+          "layer_id",
+          "name",
+          "z_base"
+        ],
+        "title": "LayerMeta"
+      },
+      "LayerPatchItem": {
+        "properties": {
+          "layer_id": {
+            "type": "integer",
+            "maximum": 31.0,
+            "minimum": 0.0,
+            "title": "Layer Id"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "highlight_hex": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Highlight Hex"
+          },
+          "z_base": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Z Base"
+          }
+        },
+        "type": "object",
+        "required": [
+          "layer_id"
+        ],
+        "title": "LayerPatchItem"
+      },
+      "MaterialSFX": {
+        "type": "string",
+        "enum": [
+          "paper",
+          "wood",
+          "ceramic",
+          "plant",
+          "fabric",
+          "glass",
+          "pet_cute",
+          "metal"
+        ],
+        "title": "MaterialSFX"
+      },
+      "PointSegmentRequest": {
+        "properties": {
+          "x": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "X"
+          },
+          "y": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Y"
+          },
+          "zoom_radius": {
+            "type": "number",
+            "maximum": 0.35,
+            "minimum": 0.05,
+            "title": "Zoom Radius",
+            "default": 0.14
+          }
+        },
+        "type": "object",
+        "required": [
+          "x",
+          "y"
+        ],
+        "title": "PointSegmentRequest"
+      },
+      "PointSegmentResponse": {
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "title": "Job Id"
+          },
+          "file_id": {
+            "type": "string",
+            "title": "File Id"
+          },
+          "found": {
+            "type": "boolean",
+            "title": "Found"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "added_object": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DetectedSheetObject"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "objects": {
+            "items": {
+              "$ref": "#/components/schemas/DetectedSheetObject"
+            },
+            "type": "array",
+            "title": "Objects"
+          }
+        },
+        "type": "object",
+        "required": [
+          "job_id",
+          "file_id",
+          "found",
+          "message"
+        ],
+        "title": "PointSegmentResponse"
+      },
+      "SceneListResponse": {
+        "properties": {
+          "scenes": {
+            "items": {
+              "$ref": "#/components/schemas/SceneSummary"
+            },
+            "type": "array",
+            "title": "Scenes"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          }
+        },
+        "type": "object",
+        "required": [
+          "scenes",
+          "total"
+        ],
+        "title": "SceneListResponse"
+      },
+      "SceneManifest": {
+        "properties": {
+          "scene_id": {
+            "type": "string",
+            "title": "Scene Id"
+          },
+          "share_code": {
+            "type": "string",
+            "title": "Share Code"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "canvas_w": {
+            "type": "integer",
+            "title": "Canvas W"
+          },
+          "canvas_h": {
+            "type": "integer",
+            "title": "Canvas H"
+          },
+          "color_atlas_urls": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Color Atlas Urls"
+          },
+          "sdf_atlas_urls": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Sdf Atlas Urls"
+          },
+          "layers": {
+            "items": {
+              "$ref": "#/components/schemas/LayerMeta"
+            },
+            "type": "array",
+            "title": "Layers"
+          },
+          "stickers": {
+            "items": {
+              "$ref": "#/components/schemas/StickerNode"
+            },
+            "type": "array",
+            "title": "Stickers"
+          },
+          "revision": {
+            "type": "integer",
+            "title": "Revision",
+            "default": 1
+          }
+        },
+        "type": "object",
+        "required": [
+          "scene_id",
+          "share_code",
+          "title",
+          "canvas_w",
+          "canvas_h",
+          "color_atlas_urls",
+          "sdf_atlas_urls",
+          "layers",
+          "stickers"
+        ],
+        "title": "SceneManifest"
+      },
+      "ScenePatchRequest": {
+        "properties": {
+          "expected_revision": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expected Revision"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "layers": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/LayerPatchItem"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Layers"
+          },
+          "stickers": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/StickerPatchItem"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stickers"
+          }
+        },
+        "type": "object",
+        "title": "ScenePatchRequest"
+      },
+      "SceneSummary": {
+        "properties": {
+          "scene_id": {
+            "type": "string",
+            "title": "Scene Id"
+          },
+          "share_code": {
+            "type": "string",
+            "title": "Share Code"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "sticker_count": {
+            "type": "integer",
+            "title": "Sticker Count"
+          },
+          "layer_count": {
+            "type": "integer",
+            "title": "Layer Count"
+          },
+          "thumbnail_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Thumbnail Url"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "scene_id",
+          "share_code",
+          "title",
+          "sticker_count",
+          "layer_count",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "SceneSummary"
+      },
+      "SheetGenerateRequest": {
+        "properties": {
+          "theme": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Theme"
+          },
+          "grid_size": {
+            "type": "integer",
+            "maximum": 4.0,
+            "minimum": 3.0,
+            "title": "Grid Size",
+            "default": 4
+          },
+          "user_id": {
+            "type": "string",
+            "title": "User Id",
+            "default": "anon"
+          }
+        },
+        "type": "object",
+        "required": [
+          "theme"
+        ],
+        "title": "SheetGenerateRequest"
+      },
+      "SheetGenerateResponse": {
+        "properties": {
+          "sheet_id": {
+            "type": "string",
+            "title": "Sheet Id"
+          },
+          "sheet_image_url": {
+            "type": "string",
+            "title": "Sheet Image Url"
+          },
+          "grid_size": {
+            "type": "integer",
+            "title": "Grid Size"
+          },
+          "quota_remaining": {
+            "type": "integer",
+            "title": "Quota Remaining"
+          }
+        },
+        "type": "object",
+        "required": [
+          "sheet_id",
+          "sheet_image_url",
+          "grid_size",
+          "quota_remaining"
+        ],
+        "title": "SheetGenerateResponse"
+      },
+      "SheetObjectSource": {
+        "type": "string",
+        "enum": [
+          "auto",
+          "manual_zoom"
+        ],
+        "title": "SheetObjectSource"
+      },
+      "SheetObjectsResponse": {
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "title": "Job Id"
+          },
+          "file_id": {
+            "type": "string",
+            "title": "File Id"
+          },
+          "image_w": {
+            "type": "integer",
+            "title": "Image W"
+          },
+          "image_h": {
+            "type": "integer",
+            "title": "Image H"
+          },
+          "engine": {
+            "type": "string",
+            "title": "Engine"
+          },
+          "objects": {
+            "items": {
+              "$ref": "#/components/schemas/DetectedSheetObject"
+            },
+            "type": "array",
+            "title": "Objects"
+          }
+        },
+        "type": "object",
+        "required": [
+          "job_id",
+          "file_id",
+          "image_w",
+          "image_h",
+          "engine"
+        ],
+        "title": "SheetObjectsResponse"
+      },
+      "StickerNode": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "layer_id": {
+            "type": "integer",
+            "maximum": 31.0,
+            "minimum": 0.0,
+            "title": "Layer Id"
+          },
+          "render_order": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Render Order"
+          },
+          "atlas_rect": {
+            "$ref": "#/components/schemas/AtlasRect"
+          },
+          "transform": {
+            "$ref": "#/components/schemas/Transform2D"
+          },
+          "material_sfx": {
+            "$ref": "#/components/schemas/MaterialSFX",
+            "default": "paper"
+          },
+          "idle_anim": {
+            "$ref": "#/components/schemas/IdleAnim",
+            "default": "none"
+          },
+          "confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence"
+          },
+          "needs_review": {
+            "type": "boolean",
+            "title": "Needs Review",
+            "default": false
+          },
+          "source_type": {
+            "type": "string",
+            "title": "Source Type",
+            "default": "cutout"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "layer_id",
+          "render_order",
+          "atlas_rect",
+          "transform",
+          "confidence"
+        ],
+        "title": "StickerNode"
+      },
+      "StickerPatchItem": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "layer_id": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 31.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Layer Id"
+          },
+          "render_order": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Render Order"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "material_sfx": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MaterialSFX"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "idle_anim": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/IdleAnim"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "needs_review": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Needs Review"
+          },
+          "transform": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Transform2D"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "title": "StickerPatchItem"
+      },
+      "StickerRepairRequest": {
+        "properties": {
+          "scene_id": {
+            "type": "string",
+            "title": "Scene Id"
+          },
+          "prompt_hint": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prompt Hint"
+          },
+          "user_id": {
+            "type": "string",
+            "title": "User Id",
+            "default": "anon"
+          }
+        },
+        "type": "object",
+        "required": [
+          "scene_id"
+        ],
+        "title": "StickerRepairRequest"
+      },
+      "StickerRepairResponse": {
+        "properties": {
+          "sticker_id": {
+            "type": "integer",
+            "title": "Sticker Id"
+          },
+          "scene_id": {
+            "type": "string",
+            "title": "Scene Id"
+          },
+          "repaired_image_url": {
+            "type": "string",
+            "title": "Repaired Image Url"
+          },
+          "quota_remaining": {
+            "type": "integer",
+            "title": "Quota Remaining"
+          }
+        },
+        "type": "object",
+        "required": [
+          "sticker_id",
+          "scene_id",
+          "repaired_image_url",
+          "quota_remaining"
+        ],
+        "title": "StickerRepairResponse"
+      },
+      "Transform2D": {
+        "properties": {
+          "cx": {
+            "type": "number",
+            "title": "Cx"
+          },
+          "cy": {
+            "type": "number",
+            "title": "Cy"
+          },
+          "scale": {
+            "type": "number",
+            "title": "Scale"
+          },
+          "rotation_deg": {
+            "type": "number",
+            "title": "Rotation Deg"
+          }
+        },
+        "type": "object",
+        "required": [
+          "cx",
+          "cy",
+          "scale",
+          "rotation_deg"
+        ],
+        "title": "Transform2D"
+      },
+      "UploadFileResponse": {
+        "properties": {
+          "file_id": {
+            "type": "string",
+            "title": "File Id"
+          },
+          "job_id": {
+            "type": "string",
+            "title": "Job Id"
+          },
+          "role": {
+            "$ref": "#/components/schemas/UploadRole"
+          },
+          "filename": {
+            "type": "string",
+            "title": "Filename"
+          },
+          "quality": {
+            "$ref": "#/components/schemas/UploadQualityReport"
+          },
+          "preview_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Preview Url"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file_id",
+          "job_id",
+          "role",
+          "filename",
+          "quality"
+        ],
+        "title": "UploadFileResponse"
+      },
+      "UploadQualityReport": {
+        "properties": {
+          "passed": {
+            "type": "boolean",
+            "title": "Passed"
+          },
+          "width": {
+            "type": "integer",
+            "title": "Width"
+          },
+          "height": {
+            "type": "integer",
+            "title": "Height"
+          },
+          "blur_score": {
+            "type": "number",
+            "title": "Blur Score"
+          },
+          "glare_ratio": {
+            "type": "number",
+            "title": "Glare Ratio"
+          },
+          "quad_valid": {
+            "type": "boolean",
+            "title": "Quad Valid"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reasons"
+          },
+          "detected_quad_norm": {
+            "anyOf": [
+              {
+                "items": {
+                  "items": {
+                    "type": "number"
+                  },
+                  "type": "array"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detected Quad Norm"
+          },
+          "auto_cropped": {
+            "type": "boolean",
+            "title": "Auto Cropped",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "passed",
+          "width",
+          "height",
+          "blur_score",
+          "glare_ratio",
+          "quad_valid"
+        ],
+        "title": "UploadQualityReport"
+      },
+      "UploadRole": {
+        "type": "string",
+        "enum": [
+          "sheet",
+          "reference",
+          "blank_card"
+        ],
+        "title": "UploadRole"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

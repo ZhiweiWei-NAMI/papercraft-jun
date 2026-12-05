@@ -1,0 +1,34 @@
+{
+  "scenes": [
+    {
+      "slug": "scene_01_coffee_16",
+      "stickers": 16,
+      "overlap_edges": 16,
+      "size_kb": 100.6
+    },
+    {
+      "slug": "scene_02_bakery_20",
+      "stickers": 20,
+      "overlap_edges": 17,
+      "size_kb": 119.6
+    },
+    {
+      "slug": "scene_03_bookshop_24",
+      "stickers": 24,
+      "overlap_edges": 35,
+      "size_kb": 147.0
+    },
+    {
+      "slug": "scene_04_station_28",
+      "stickers": 28,
+      "overlap_edges": 57,
+      "size_kb": 162.2
+    },
+    {
+      "slug": "scene_05_kitchen_30",
+      "stickers": 30,
+      "overlap_edges": 49,
+      "size_kb": 178.6
+    }
+  ]
+}

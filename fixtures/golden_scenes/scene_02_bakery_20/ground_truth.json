@@ -1,0 +1,630 @@
+{
+  "scene_id": "scene_02_bakery_20",
+  "title": "街角面包屋",
+  "sheet_size": [
+    1600,
+    1200
+  ],
+  "reference_size": [
+    1280,
+    960
+  ],
+  "n_layers": 5,
+  "stickers": [
+    {
+      "id": 1,
+      "layer_id": 0,
+      "render_order": 0,
+      "sheet_bbox": [
+        63,
+        84,
+        180,
+        201
+      ],
+      "ref_bbox": [
+        243,
+        63,
+        347,
+        167
+      ],
+      "transform": {
+        "cx": 294.94,
+        "cy": 114.92,
+        "scale": 0.8983,
+        "rotation_deg": 1.06
+      }
+    },
+    {
+      "id": 2,
+      "layer_id": 0,
+      "render_order": 1,
+      "sheet_bbox": [
+        328,
+        90,
+        461,
+        193
+      ],
+      "ref_bbox": [
+        548,
+        35,
+        721,
+        186
+      ],
+      "transform": {
+        "cx": 634.36,
+        "cy": 110.51,
+        "scale": 1.0979,
+        "rotation_deg": -17.36
+      }
+    },
+    {
+      "id": 3,
+      "layer_id": 0,
+      "render_order": 2,
+      "sheet_bbox": [
+        597,
+        82,
+        752,
+        213
+      ],
+      "ref_bbox": [
+        613,
+        72,
+        750,
+        215
+      ],
+      "transform": {
+        "cx": 699.32,
+        "cy": 140.0,
+        "scale": 0.9536,
+        "rotation_deg": 21.23
+      }
+    },
+    {
+      "id": 4,
+      "layer_id": 0,
+      "render_order": 3,
+      "sheet_bbox": [
+        862,
+        104,
+        1017,
+        215
+      ],
+      "ref_bbox": [
+        399,
+        100,
+        555,
+        214
+      ],
+      "transform": {
+        "cx": 476.83,
+        "cy": 156.87,
+        "scale": 1.0111,
+        "rotation_deg": -11.98
+      }
+    },
+    {
+      "id": 5,
+      "layer_id": 1,
+      "render_order": 4,
+      "sheet_bbox": [
+        1127,
+        81,
+        1272,
+        226
+      ],
+      "ref_bbox": [
+        230,
+        303,
+        399,
+        472
+      ],
+      "transform": {
+        "cx": 314.36,
+        "cy": 387.43,
+        "scale": 1.169,
+        "rotation_deg": -16.69
+      }
+    },
+    {
+      "id": 6,
+      "layer_id": 1,
+      "render_order": 5,
+      "sheet_bbox": [
+        1400,
+        88,
+        1549,
+        203
+      ],
+      "ref_bbox": [
+        269,
+        320,
+        460,
+        481
+      ],
+      "transform": {
+        "cx": 364.46,
+        "cy": 400.55,
+        "scale": 1.1274,
+        "rotation_deg": 12.01
+      }
+    },
+    {
+      "id": 7,
+      "layer_id": 1,
+      "render_order": 6,
+      "sheet_bbox": [
+        47,
+        373,
+        202,
+        504
+      ],
+      "ref_bbox": [
+        582,
+        269,
+        720,
+        411
+      ],
+      "transform": {
+        "cx": 633.97,
+        "cy": 337.92,
+        "scale": 0.9508,
+        "rotation_deg": -19.94
+      }
+    },
+    {
+      "id": 8,
+      "layer_id": 1,
+      "render_order": 7,
+      "sheet_bbox": [
+        345,
+        418,
+        468,
+        505
+      ],
+      "ref_bbox": [
+        178,
+        257,
+        336,
+        369
+      ],
+      "transform": {
+        "cx": 256.75,
+        "cy": 312.25,
+        "scale": 1.2846,
+        "rotation_deg": 0.77
+      }
+    },
+    {
+      "id": 9,
+      "layer_id": 2,
+      "render_order": 8,
+      "sheet_bbox": [
+        598,
+        389,
+        719,
+        510
+      ],
+      "ref_bbox": [
+        184,
+        268,
+        296,
+        380
+      ],
+      "transform": {
+        "cx": 239.37,
+        "cy": 323.24,
+        "scale": 0.9333,
+        "rotation_deg": -20.45
+      }
+    },
+    {
+      "id": 10,
+      "layer_id": 2,
+      "render_order": 9,
+      "sheet_bbox": [
+        869,
+        394,
+        1006,
+        501
+      ],
+      "ref_bbox": [
+        145,
+        264,
+        329,
+        428
+      ],
+      "transform": {
+        "cx": 237.04,
+        "cy": 346.08,
+        "scale": 1.1204,
+        "rotation_deg": 19.35
+      }
+    },
+    {
+      "id": 11,
+      "layer_id": 2,
+      "render_order": 10,
+      "sheet_bbox": [
+        1144,
+        387,
+        1253,
+        479
+      ],
+      "ref_bbox": [
+        412,
+        469,
+        528,
+        579
+      ],
+      "transform": {
+        "cx": 461.29,
+        "cy": 526.28,
+        "scale": 1.0886,
+        "rotation_deg": -11.71
+      }
+    },
+    {
+      "id": 12,
+      "layer_id": 2,
+      "render_order": 11,
+      "sheet_bbox": [
+        1406,
+        395,
+        1543,
+        492
+      ],
+      "ref_bbox": [
+        587,
+        382,
+        712,
+        475
+      ],
+      "transform": {
+        "cx": 649.13,
+        "cy": 427.72,
+        "scale": 0.9246,
+        "rotation_deg": 13.45
+      }
+    },
+    {
+      "id": 13,
+      "layer_id": 3,
+      "render_order": 12,
+      "sheet_bbox": [
+        57,
+        678,
+        200,
+        821
+      ],
+      "ref_bbox": [
+        165,
+        622,
+        290,
+        746
+      ],
+      "transform": {
+        "cx": 227.47,
+        "cy": 683.59,
+        "scale": 0.8712,
+        "rotation_deg": -14.27
+      }
+    },
+    {
+      "id": 14,
+      "layer_id": 3,
+      "render_order": 13,
+      "sheet_bbox": [
+        353,
+        711,
+        464,
+        796
+      ],
+      "ref_bbox": [
+        602,
+        384,
+        722,
+        480
+      ],
+      "transform": {
+        "cx": 661.94,
+        "cy": 431.77,
+        "scale": 1.0032,
+        "rotation_deg": -6.2
+      }
+    },
+    {
+      "id": 15,
+      "layer_id": 3,
+      "render_order": 14,
+      "sheet_bbox": [
+        623,
+        690,
+        730,
+        781
+      ],
+      "ref_bbox": [
+        286,
+        591,
+        401,
+        694
+      ],
+      "transform": {
+        "cx": 346.74,
+        "cy": 647.78,
+        "scale": 1.0809,
+        "rotation_deg": 5.03
+      }
+    },
+    {
+      "id": 16,
+      "layer_id": 3,
+      "render_order": 15,
+      "sheet_bbox": [
+        864,
+        712,
+        993,
+        805
+      ],
+      "ref_bbox": [
+        854,
+        524,
+        995,
+        633
+      ],
+      "transform": {
+        "cx": 924.61,
+        "cy": 578.43,
+        "scale": 1.1206,
+        "rotation_deg": -18.04
+      }
+    },
+    {
+      "id": 17,
+      "layer_id": 4,
+      "render_order": 16,
+      "sheet_bbox": [
+        1137,
+        699,
+        1252,
+        814
+      ],
+      "ref_bbox": [
+        495,
+        683,
+        595,
+        784
+      ],
+      "transform": {
+        "cx": 544.61,
+        "cy": 733.0,
+        "scale": 0.8799,
+        "rotation_deg": 3.67
+      }
+    },
+    {
+      "id": 18,
+      "layer_id": 4,
+      "render_order": 17,
+      "sheet_bbox": [
+        1404,
+        717,
+        1513,
+        802
+      ],
+      "ref_bbox": [
+        246,
+        640,
+        383,
+        759
+      ],
+      "transform": {
+        "cx": 314.67,
+        "cy": 699.38,
+        "scale": 1.0574,
+        "rotation_deg": -17.36
+      }
+    },
+    {
+      "id": 19,
+      "layer_id": 4,
+      "render_order": 18,
+      "sheet_bbox": [
+        79,
+        991,
+        210,
+        1102
+      ],
+      "ref_bbox": [
+        426,
+        647,
+        534,
+        751
+      ],
+      "transform": {
+        "cx": 487.9,
+        "cy": 701.01,
+        "scale": 0.8528,
+        "rotation_deg": 12.39
+      }
+    },
+    {
+      "id": 20,
+      "layer_id": 4,
+      "render_order": 19,
+      "sheet_bbox": [
+        329,
+        1000,
+        458,
+        1093
+      ],
+      "ref_bbox": [
+        432,
+        743,
+        552,
+        830
+      ],
+      "transform": {
+        "cx": 491.49,
+        "cy": 785.61,
+        "scale": 0.9323,
+        "rotation_deg": -0.8
+      }
+    }
+  ],
+  "overlap_edges": [
+    {
+      "pair": [
+        2,
+        3
+      ],
+      "winner": 3,
+      "loser": 2,
+      "overlap_px": 3734
+    },
+    {
+      "pair": [
+        5,
+        6
+      ],
+      "winner": 6,
+      "loser": 5,
+      "overlap_px": 13835
+    },
+    {
+      "pair": [
+        5,
+        8
+      ],
+      "winner": 8,
+      "loser": 5,
+      "overlap_px": 4455
+    },
+    {
+      "pair": [
+        5,
+        9
+      ],
+      "winner": 9,
+      "loser": 5,
+      "overlap_px": 2824
+    },
+    {
+      "pair": [
+        5,
+        10
+      ],
+      "winner": 10,
+      "loser": 5,
+      "overlap_px": 7784
+    },
+    {
+      "pair": [
+        6,
+        8
+      ],
+      "winner": 8,
+      "loser": 6,
+      "overlap_px": 1192
+    },
+    {
+      "pair": [
+        6,
+        10
+      ],
+      "winner": 10,
+      "loser": 6,
+      "overlap_px": 2500
+    },
+    {
+      "pair": [
+        7,
+        12
+      ],
+      "winner": 12,
+      "loser": 7,
+      "overlap_px": 579
+    },
+    {
+      "pair": [
+        7,
+        14
+      ],
+      "winner": 14,
+      "loser": 7,
+      "overlap_px": 135
+    },
+    {
+      "pair": [
+        8,
+        9
+      ],
+      "winner": 9,
+      "loser": 8,
+      "overlap_px": 8913
+    },
+    {
+      "pair": [
+        8,
+        10
+      ],
+      "winner": 10,
+      "loser": 8,
+      "overlap_px": 9962
+    },
+    {
+      "pair": [
+        9,
+        10
+      ],
+      "winner": 10,
+      "loser": 9,
+      "overlap_px": 8841
+    },
+    {
+      "pair": [
+        12,
+        14
+      ],
+      "winner": 14,
+      "loser": 12,
+      "overlap_px": 7662
+    },
+    {
+      "pair": [
+        13,
+        18
+      ],
+      "winner": 18,
+      "loser": 13,
+      "overlap_px": 1899
+    },
+    {
+      "pair": [
+        15,
+        18
+      ],
+      "winner": 18,
+      "loser": 15,
+      "overlap_px": 2727
+    },
+    {
+      "pair": [
+        17,
+        19
+      ],
+      "winner": 19,
+      "loser": 17,
+      "overlap_px": 1340
+    },
+    {
+      "pair": [
+        17,
+        20
+      ],
+      "winner": 20,
+      "loser": 17,
+      "overlap_px": 1248
+    }
+  ]
+}

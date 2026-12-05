@@ -1,0 +1,84 @@
+/* GL stage overrides — the R3F <Canvas> lives inside Opus's `.viewport` slot (same absolute inset, same cursors). */
+@layer components {
+  .viewport.viewport--gl {
+    perspective: none;
+    transition: none;
+    overflow: hidden;
+  }
+  .viewport--gl > div,
+  .viewport--gl canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    outline: none;
+  }
+  .viewport--gl canvas {
+    touch-action: none;
+  }
+  .viewport--gl[data-hit="1"] {
+    cursor: pointer;
+  }
+  .viewport--gl .viewport__status {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+  }
+}
+
+@layer components {
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 28px;
+    transform: translateX(-50%);
+    z-index: 80;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: min(640px, calc(100vw - 32px));
+    padding: 10px 16px;
+    background: var(--paper-card);
+    border: var(--ink-border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--cut-shadow);
+    font-size: 13.5px;
+    cursor: pointer;
+    animation: stage-in 320ms var(--spring-float) both;
+  }
+  .toast[data-tone="error"] {
+    border-color: var(--accent-vermilion);
+    box-shadow: 3px 3px 0 var(--accent-vermilion);
+  }
+}
+
+/* ---- GL stage ground (spec §2.1): warm radial mat + umber grid; UI chrome keeps its own tokens ---- */
+@layer components {
+  .viewport.viewport--gl {
+    background: radial-gradient(circle farthest-corner at 50% 48%, #e8deca 0%, #e5dac5 28%, #ded2b9 55%, #d8caae 80%, #d5c6a9 100%);
+  }
+  .viewport--gl::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(59, 42, 31, 0.075) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(59, 42, 31, 0.075) 1px, transparent 1px),
+      linear-gradient(rgba(59, 42, 31, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(59, 42, 31, 0.04) 1px, transparent 1px),
+      linear-gradient(135deg, transparent calc(50% - 0.5px), rgba(217, 79, 51, 0.05) calc(50% - 0.5px), rgba(217, 79, 51, 0.05) calc(50% + 0.5px), transparent calc(50% + 0.5px));
+    background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px, 100% 100%;
+    background-position: -1px -1px;
+    opacity: 1;
+    transition: opacity 400ms ease;
+  }
+  /* plates must not fight the grid in the exploded view */
+  .viewport--gl.is-3d::before {
+    opacity: 0.6;
+  }
+  .viewport--gl > div {
+    position: relative;
+  }
+}

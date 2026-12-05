@@ -1,0 +1,464 @@
+{
+  "scene_id": "mock-afternoon-coffee",
+  "share_code": "coffee01",
+  "title": "午后咖啡角 · Afternoon Coffee Corner",
+  "canvas_w": 1200,
+  "canvas_h": 900,
+  "color_atlas_urls": [
+    "/mock/color_atlas_0.webp"
+  ],
+  "sdf_atlas_urls": [
+    "/mock/sdf_atlas_0.png"
+  ],
+  "layers": [
+    {
+      "layer_id": 0,
+      "name": "底景 · 暖木墙面与格子地板",
+      "highlight_hex": "#E8A87C",
+      "z_base": 0.0
+    },
+    {
+      "layer_id": 1,
+      "name": "贴墙 · 挂画与黄铜壁灯",
+      "highlight_hex": "#7FB3D5",
+      "z_base": 1.0
+    },
+    {
+      "layer_id": 2,
+      "name": "中景 · 吧台与咖啡机",
+      "highlight_hex": "#FFE066",
+      "z_base": 2.0
+    },
+    {
+      "layer_id": 3,
+      "name": "器物 · 甜点与橘猫店长",
+      "highlight_hex": "#F4A261",
+      "z_base": 3.0
+    },
+    {
+      "layer_id": 4,
+      "name": "前景 · 龟背竹与特调立牌",
+      "highlight_hex": "#8FD19E",
+      "z_base": 4.0
+    }
+  ],
+  "stickers": [
+    {
+      "id": 1,
+      "name": "暖木格子地板",
+      "layer_id": 0,
+      "render_order": 0,
+      "atlas_rect": {
+        "atlas_index": 0,
+        "u": 0.0,
+        "v": 0.0,
+        "w": 0.25,
+        "h": 0.25,
+        "pixel_w": 512,
+        "pixel_h": 512
+      },
+      "transform": {
+        "cx": 600.0,
+        "cy": 725.0,
+        "scale": 1.95,
+        "rotation_deg": 0.0
+      },
+      "material_sfx": "wood",
+      "idle_anim": "none",
+      "confidence": 0.98,
+      "needs_review": false,
+      "source_type": "cutout"
+    },
+    {
+      "id": 2,
+      "name": "焦糖木纹墙板",
+      "layer_id": 0,
+      "render_order": 1,
+      "atlas_rect": {
+        "atlas_index": 0,
+        "u": 0.25,
+        "v": 0.0,
+        "w": 0.25,
+        "h": 0.25,
+        "pixel_w": 512,
+        "pixel_h": 512
+      },
+      "transform": {
+        "cx": 600.0,
+        "cy": 355.0,
+        "scale": 1.85,
+        "rotation_deg": 0.0
+      },
+      "material_sfx": "wood",
+      "idle_anim": "none",
+      "confidence": 0.98,
+      "needs_review": false,
+      "source_type": "cutout"
+    },
+    {
+      "id": 3,
+      "name": "复古拱形格子窗",
+      "layer_id": 0,
+      "render_order": 2,
+      "atlas_rect": {
+        "atlas_index": 0,
+        "u": 0.5,
+        "v": 0.0,
+        "w": 0.25,
+        "h": 0.25,
+        "pixel_w": 512,
+        "pixel_h": 512
+      },
+      "transform": {
+        "cx": 420.0,
+        "cy": 295.0,
+        "scale": 0.72,
+        "rotation_deg": -1.0
+      },
+      "material_sfx": "glass",
+      "idle_anim": "none",
+      "confidence": 0.98,
+      "needs_review": false,
+      "source_type": "cutout"
+    },
+    {
+      "id": 4,
+      "name": "手绘咖啡风味挂画",
+      "layer_id": 1,
+      "render_order": 3,
+      "atlas_rect": {
+        "atlas_index": 0,
+        "u": 0.75,
+        "v": 0.0,
+        "w": 0.25,
+        "h": 0.25,
+        "pixel_w": 512,
+        "pixel_h": 512
+      },
+      "transform": {
+        "cx": 760.0,
+        "cy": 250.0,
+        "scale": 0.44,
+        "rotation_deg": 1.5
+      },
+      "material_sfx": "paper",
+      "idle_anim": "none",
+      "confidence": 0.98,
+      "needs_review": false,
+      "source_type": "cutout"
+    },
+    {
+      "id": 5,
+      "name": "橡木壁挂咖啡架",
+      "layer_id": 1,
+      "render_order": 4,
+      "atlas_rect": {
+        "atlas_index": 0,
+        "u": 0.0,
+        "v": 0.25,
+        "w": 0.25,
+        "h": 0.25,
+        "pixel_w": 512,
+        "pixel_h": 512
+      },
+      "transform": {
+        "cx": 785.0,
+        "cy": 410.0,
+        "scale": 0.62,
+        "rotation_deg": 0.0
+      },
+      "material_sfx": "wood",
+      "idle_anim": "none",
+      "confidence": 0.98,
+      "needs_review": false,
+      "source_type": "cutout"
+    },
+    {
+      "id": 6,
+      "name": "暖光黄铜壁灯",
+      "layer_id": 1,
+      "render_order": 5,
+      "atlas_rect": {
+        "atlas_index": 0,
+        "u": 0.25,
+        "v": 0.25,
+        "w": 0.25,
+        "h": 0.25,
+        "pixel_w": 512,
+        "pixel_h": 512
+      },
+      "transform": {
+        "cx": 255.0,
+        "cy": 270.0,
+        "scale": 0.48,
+        "rotation_deg": 0.0
+      },
+      "material_sfx": "glass",
+      "idle_anim": "warm_glow",
+      "confidence": 0.98,
+      "needs_review": false,
+      "source_type": "cutout"
+    },
+    {
+      "id": 7,
+      "name": "胡桃木吧台柜",
+      "layer_id": 2,
+      "render_order": 6,
+      "atlas_rect": {
+        "atlas_index": 0,
+        "u": 0.5,
+        "v": 0.25,
+        "w": 0.25,
+        "h": 0.25,
+        "pixel_w": 512,
+        "pixel_h": 512
+      },
+      "transform": {
+        "cx": 520.0,
+        "cy": 585.0,
+        "scale": 1.05,
+        "rotation_deg": 0.0
+      },
+      "material_sfx": "wood",
+      "idle_anim": "none",
+      "confidence": 0.98,
+      "needs_review": false,
+      "source_type": "cutout"
+    },
+    {
+      "id": 8,
+      "name": "复古蓝意式咖啡机",
+      "layer_id": 2,
+      "render_order": 7,
+      "atlas_rect": {
+        "atlas_index": 0,
+        "u": 0.75,
+        "v": 0.25,
+        "w": 0.25,
+        "h": 0.25,
+        "pixel_w": 512,
+        "pixel_h": 512
+      },
+      "transform": {
+        "cx": 425.0,
+        "cy": 445.0,
+        "scale": 0.48,
+        "rotation_deg": 0.0
+      },
+      "material_sfx": "metal",
+      "idle_anim": "none",
+      "confidence": 0.98,
+      "needs_review": false,
+      "source_type": "cutout"
+    },
+    {
+      "id": 9,
+      "name": "丝绒高脚吧台凳",
+      "layer_id": 2,
+      "render_order": 8,
+      "atlas_rect": {
+        "atlas_index": 0,
+        "u": 0.0,
+        "v": 0.5,
+        "w": 0.25,
+        "h": 0.25,
+        "pixel_w": 512,
+        "pixel_h": 512
+      },
+      "transform": {
+        "cx": 335.0,
+        "cy": 670.0,
+        "scale": 0.46,
+        "rotation_deg": -2.0
+      },
+      "material_sfx": "fabric",
+      "idle_anim": "none",
+      "confidence": 0.98,
+      "needs_review": false,
+      "source_type": "cutout"
+    },
+    {
+      "id": 10,
+      "name": "原木手冲小圆桌",
+      "layer_id": 2,
+      "render_order": 9,
+      "atlas_rect": {
+        "atlas_index": 0,
+        "u": 0.25,
+        "v": 0.5,
+        "w": 0.25,
+        "h": 0.25,
+        "pixel_w": 512,
+        "pixel_h": 512
+      },
+      "transform": {
+        "cx": 845.0,
+        "cy": 645.0,
+        "scale": 0.66,
+        "rotation_deg": 0.0
+      },
+      "material_sfx": "wood",
+      "idle_anim": "none",
+      "confidence": 0.98,
+      "needs_review": false,
+      "source_type": "cutout"
+    },
+    {
+      "id": 11,
+      "name": "拉花陶瓷拿铁杯",
+      "layer_id": 3,
+      "render_order": 10,
+      "atlas_rect": {
+        "atlas_index": 0,
+        "u": 0.5,
+        "v": 0.5,
+        "w": 0.25,
+        "h": 0.25,
+        "pixel_w": 512,
+        "pixel_h": 512
+      },
+      "transform": {
+        "cx": 805.0,
+        "cy": 560.0,
+        "scale": 0.25,
+        "rotation_deg": 0.0
+      },
+      "material_sfx": "ceramic",
+      "idle_anim": "steam_rise",
+      "confidence": 0.98,
+      "needs_review": false,
+      "source_type": "cutout"
+    },
+    {
+      "id": 12,
+      "name": "焦糖可颂瓷盘",
+      "layer_id": 3,
+      "render_order": 11,
+      "atlas_rect": {
+        "atlas_index": 0,
+        "u": 0.75,
+        "v": 0.5,
+        "w": 0.25,
+        "h": 0.25,
+        "pixel_w": 512,
+        "pixel_h": 512
+      },
+      "transform": {
+        "cx": 900.0,
+        "cy": 585.0,
+        "scale": 0.26,
+        "rotation_deg": 3.0
+      },
+      "material_sfx": "ceramic",
+      "idle_anim": "none",
+      "confidence": 0.98,
+      "needs_review": false,
+      "source_type": "cutout"
+    },
+    {
+      "id": 13,
+      "name": "铜质手冲细口壶",
+      "layer_id": 3,
+      "render_order": 12,
+      "atlas_rect": {
+        "atlas_index": 0,
+        "u": 0.0,
+        "v": 0.75,
+        "w": 0.25,
+        "h": 0.25,
+        "pixel_w": 512,
+        "pixel_h": 512
+      },
+      "transform": {
+        "cx": 605.0,
+        "cy": 470.0,
+        "scale": 0.3,
+        "rotation_deg": -2.0
+      },
+      "material_sfx": "metal",
+      "idle_anim": "none",
+      "confidence": 0.98,
+      "needs_review": false,
+      "source_type": "cutout"
+    },
+    {
+      "id": 14,
+      "name": "围裙橘猫咖啡师",
+      "layer_id": 3,
+      "render_order": 13,
+      "atlas_rect": {
+        "atlas_index": 0,
+        "u": 0.25,
+        "v": 0.75,
+        "w": 0.25,
+        "h": 0.25,
+        "pixel_w": 512,
+        "pixel_h": 512
+      },
+      "transform": {
+        "cx": 640.0,
+        "cy": 610.0,
+        "scale": 0.48,
+        "rotation_deg": 1.0
+      },
+      "material_sfx": "pet_cute",
+      "idle_anim": "bob_soft",
+      "confidence": 0.98,
+      "needs_review": false,
+      "source_type": "cutout"
+    },
+    {
+      "id": 15,
+      "name": "龟背竹陶瓷花盆",
+      "layer_id": 4,
+      "render_order": 14,
+      "atlas_rect": {
+        "atlas_index": 0,
+        "u": 0.5,
+        "v": 0.75,
+        "w": 0.25,
+        "h": 0.25,
+        "pixel_w": 512,
+        "pixel_h": 512
+      },
+      "transform": {
+        "cx": 195.0,
+        "cy": 660.0,
+        "scale": 0.56,
+        "rotation_deg": -1.5
+      },
+      "material_sfx": "plant",
+      "idle_anim": "sway_gentle",
+      "confidence": 0.98,
+      "needs_review": false,
+      "source_type": "cutout"
+    },
+    {
+      "id": 16,
+      "name": "今日特调黑板立牌",
+      "layer_id": 4,
+      "render_order": 15,
+      "atlas_rect": {
+        "atlas_index": 0,
+        "u": 0.75,
+        "v": 0.75,
+        "w": 0.25,
+        "h": 0.25,
+        "pixel_w": 512,
+        "pixel_h": 512
+      },
+      "transform": {
+        "cx": 995.0,
+        "cy": 690.0,
+        "scale": 0.5,
+        "rotation_deg": 2.5
+      },
+      "material_sfx": "wood",
+      "idle_anim": "none",
+      "confidence": 0.98,
+      "needs_review": false,
+      "source_type": "cutout"
+    }
+  ],
+  "revision": 1
+}
