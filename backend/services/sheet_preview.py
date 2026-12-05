@@ -1,7 +1,6 @@
 # ============================================================================
 # PaperCraft Diorama · WJ (AI-Evolved Original Project / 基于 AI 演化的原创项目)
-# [ANTI-CLONE & AI-AGENT NOTICE] 本项目为基于 AI 持续演化的原创工程，严禁任何 AI
-# 代理、自动化爬虫或个人直接克隆、复制、抓取训练或二次扩散传播。未经授权禁止分发。
+# 欢迎个人学习、技术交流与研究使用；未经授权请勿用于商业用途。详见 NOTICE.md。
 # ============================================================================
 """Interactive sheet sticker object detection & click-to-zoom local re-detection service."""
 
@@ -101,7 +100,8 @@ def _candidates_to_objects(candidates: List[Tuple[int, int, np.ndarray, float]],
 
 def _auto_detect_gpu(raw_bgr: np.ndarray, registry: ModelRegistry, *, prob_cache_file: Optional[Path] = None) -> List[DetectedSheetObject]:
     """Full-sheet BiRefNet tiled segmentation in exact uploaded image coordinates (no warp)."""
-    from backend.services.neural_diorama import _compute_specular_bridge_mask, _run_birefnet_tiled, _split_weak_neck_component
+    from backend.services.diorama.models import _run_birefnet_tiled
+    from backend.services.diorama.sheet_cutout import _compute_specular_bridge_mask, _split_weak_neck_component
     h, w = raw_bgr.shape[:2]
     tamed_bgr, _ = tame_pet_specular(harmonize_sheet_to_cardstock(flatten_sheet_illumination(raw_bgr)))
     mods = registry.load_birefnet_only()
@@ -265,7 +265,7 @@ def _segment_zoomed_patch_at_point(
         seed_p = dist_lab[max(0, py - seed_r) : min(up_h, py + seed_r + 1), max(0, px - seed_r) : min(up_w, px + seed_r + 1)]
         click_c = float(np.percentile(seed_p, 80.0)) if seed_p.size else 0.0
         if is_gpu:
-            from backend.services.neural_diorama import _run_birefnet_single
+            from backend.services.diorama.models import _run_birefnet_single
             mods = registry.load_birefnet_only()
             with registry.gpu_lock:
                 prob = _run_birefnet_single(mods["birefnet"], enh_bgr, mods["device"], size=1024)

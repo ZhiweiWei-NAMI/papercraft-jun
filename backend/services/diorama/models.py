@@ -143,7 +143,7 @@ def _compute_dinov2_conv_kernels(
     from torchvision.transforms.functional import normalize
 
     _, _, hp_r, wp_r = ref_fmap.shape
-    out: Dict[Any, List[Tuple[float, np.ndarray, int, int]] = {k: [] for k, *_ in specs}
+    out: Dict[Any, List[Tuple[float, np.ndarray, int, int]]] = {k: [] for k, *_ in specs}
     batches: Dict[Tuple[int, int, int, int], List[Tuple[Any, float, np.ndarray, np.ndarray]]] = {}
     for key, c_bgr, c_msk, scales, dedup in specs:
         sh, sw = c_bgr.shape[:2]
