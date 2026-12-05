@@ -626,7 +626,7 @@ def test_deepseek_diorama_assist_budget_json_and_hints(monkeypatch: pytest.Monke
 
 
 def test_grid_diff_edge_align_blobs_and_batched_inverse_retrieval() -> None:
-    import torch
+    torch = pytest.importorskip("torch")
 
     # 1. Build blank scene card with textured walls + 2 px local shift jitter vs reference
     h, w = 240, 260
@@ -897,7 +897,7 @@ def test_save_jpeg_under_500kb_enforces_strict_byte_cap(tmp_path: Path) -> None:
 
 
 def test_fork_pid_mismatch_skips_cuda_in_finally(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    import torch
+    torch = pytest.importorskip("torch")
 
     dummy_img = np.full((64, 64, 3), (220, 224, 228), dtype=np.uint8)
     ref_p = tmp_path / "ref.png"
